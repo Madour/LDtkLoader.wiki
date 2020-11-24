@@ -17,16 +17,16 @@ Default constructor.
 
 - `World::`
   - [`loadFromFile`](#loadFromFile)
-  - [`getName`](getName)
-  - [`getDefaultPivot`](getDefaultPivot)
-  - [`getDefaultCellSize`](getDefaultCellSize)
-  - [`getBgColor`](getBgColor)
-  - [`getTileset`](getTileset)
-  - [`allLevels`](allLevels)
-  - [`getLevel`](getLevel)
-  - [`getEnum`](getEnum)
-  - [`getLayerDef`](getLayerDef)
-  - [`getEntityDef`](getEntityDef)
+  - [`getName`](#getName)
+  - [`getDefaultPivot`](#getDefaultPivot)
+  - [`getDefaultCellSize`](#getDefaultCellSize)
+  - [`getBgColor`](#getBgColor)
+  - [`getTileset`](#getTileset)
+  - [`allLevels`](#allLevels)
+  - [`getLevel`](#getLevel)
+  - [`getEnum`](#getEnum)
+  - [`getLayerDef`](#getLayerDef)
+  - [`getEntityDef`](#getEntityDef)
 
 ---
 
