@@ -1,17 +1,10 @@
 ### Class : `ldtk::World`
 
-In file `LDtkLoader/World.hpp`
+###### In file `LDtkLoader/World.hpp`
+
+A World represent the whole LDtk project and can contain one or multiple levels.
 
 #
-
-#### Description
-
-```c++
-class ldtk::World
-```
-
-A World represent the whole LDtk project and can contain multiple levels.
-
 
 #### Constructor
 
@@ -24,6 +17,16 @@ Default constructor.
 
 - `World::`
   - [`loadFromFile`](#loadFromFile)
+  - [`getName`](getName)
+  - [`getDefaultPivot`](getDefaultPivot)
+  - [`getDefaultCellSize`](getDefaultCellSize)
+  - [`getBgColor`](getBgColor)
+  - [`getTileset`](getTileset)
+  - [`allLevels`](allLevels)
+  - [`getLevel`](getLevel)
+  - [`getEnum`](getEnum)
+  - [`getLayerDef`](getLayerDef)
+  - [`getEntityDef`](getEntityDef)
 
 ---
 
