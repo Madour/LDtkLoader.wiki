@@ -6,11 +6,11 @@ If you are looking for the official LDtk docs, you can find them there : https:/
 
 Documentation index : 
 
-- [World](https://github.com/Madour/LDtkLoader/wiki/World)
-- [Tileset](https://github.com/Madour/LDtkLoader/wiki/Tileset)
-- [Level](https://github.com/Madour/LDtkLoader/wiki/Level)
-- [Layer](https://github.com/Madour/LDtkLoader/wiki/Layer)
-- [Entity](https://github.com/Madour/LDtkLoader/wiki/Entity)
-- [Enum](https://github.com/Madour/LDtkLoader/wiki/Enum)
-- [Data types](https://github.com/Madour/LDtkLoader/wiki/Data-types)
-- [LayerDef and EntityDef](https://github.com/Madour/LDtkLoader/wiki/LayerDef-and-EntityDef)
+- [[World]]
+- [[Tileset]]
+- [[Level]]
+- [[Layer]]
+- [[Entity]]
+- [[Enum]]
+- [[Data types]]
+- [[LayerDef and EntityDef]]

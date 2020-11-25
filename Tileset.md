@@ -1,0 +1,74 @@
+### Struct : `ldtk::Tileset`
+
+###### In file `LDtkLoader/Tileset.hpp`
+
+A Tileset contains information about a texture used to draw tiles.
+
+#
+
+#### Properties
+
+- `Tileset::`
+  - [name](#name)
+  - [uid](#uid)
+  - [path](#path)
+  - [texture_size](#texture_size)
+  - [tile_size](#tile_size)
+  - [spacing](#spacing)
+  - [padding](#padding)
+
+---
+
+##### name
+```c++
+const std::string name;
+```
+Name of the tileset.
+
+---
+
+##### uid
+```c++
+const unsigned int uid;
+```
+Unique identifier of the tileset.
+
+---
+
+##### path
+```c++
+const std::string path;
+```
+Relative path to the image file.
+
+---
+
+##### texture_size
+```c++
+const UIntPoint texture_size;
+```
+Size in pixels of the texture.
+
+---
+
+##### tile_size
+```c++
+const unsigned int tile_size;
+```
+Size in pixels of a tile in the tileset. Tiles are always squares.
+
+---
+
+##### spacing
+```c++
+const unsigned int spacing;
+```
+Spacing in pixels between tiles in the tileset
+
+---
+
+##### padding
+```c++
+const unsigned int padding;
+```
+Padding in pixels to the first row and column of tiles in the tileset.
