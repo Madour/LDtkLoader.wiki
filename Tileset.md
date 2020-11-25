@@ -9,13 +9,13 @@ A Tileset contains information about a texture used to draw tiles.
 #### Properties
 
 - `Tileset::`
-  - [name](#name)
-  - [uid](#uid)
-  - [path](#path)
-  - [texture_size](#texture_size)
-  - [tile_size](#tile_size)
-  - [spacing](#spacing)
-  - [padding](#padding)
+  - [`name`](#name)
+  - [`uid`](#uid)
+  - [`path`](#path)
+  - [`texture_size`](#texture_size)
+  - [`tile_size`](#tile_size)
+  - [`spacing`](#spacing)
+  - [`padding`](#padding)
 
 ---
 
@@ -55,7 +55,7 @@ Size in pixels of the texture.
 ```c++
 const unsigned int tile_size;
 ```
-Size in pixels of a tile in the tileset. Tiles are always squares.
+Size in pixels of a tile in the tileset. Tiles are always square shaped.
 
 ---
 
