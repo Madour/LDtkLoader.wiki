@@ -23,7 +23,7 @@ A Tileset contains information about a texture used to draw tiles.
 ```c++
 const std::string ldtk::Tileset::name;
 ```
-Name of the tileset.
+Name of the Tileset.
 
 ---
 
@@ -31,7 +31,7 @@ Name of the tileset.
 ```c++
 const unsigned int ldtk::Tileset::uid;
 ```
-Unique identifier of the tileset.
+Unique identifier of the Tileset.
 
 ---
 
@@ -45,9 +45,9 @@ Relative path to the image file.
 
 ##### texture_size
 ```c++
-const UIntPoint ldtk::Tileset::texture_size;
+const ldtk::UIntPoint ldtk::Tileset::texture_size;
 ```
-Size in pixels of the texture.
+Size in pixels of the Texture.
 
 ---
 
@@ -55,7 +55,7 @@ Size in pixels of the texture.
 ```c++
 const unsigned int ldtk::Tileset::tile_size;
 ```
-Size in pixels of a tile in the tileset. Tiles are always square shaped.
+Size in pixels of a tile in the Tileset. Tiles are always square shaped.
 
 ---
 
@@ -63,7 +63,7 @@ Size in pixels of a tile in the tileset. Tiles are always square shaped.
 ```c++
 const unsigned int ldtk::Tileset::spacing;
 ```
-Spacing in pixels between tiles in the tileset
+Spacing in pixels between tiles in the Tileset
 
 ---
 
@@ -71,4 +71,4 @@ Spacing in pixels between tiles in the tileset
 ```c++
 const unsigned int ldtk::Tileset::padding;
 ```
-Padding in pixels to the first row and column of tiles in the tileset.
+Padding in pixels to the first row and column of tiles in the Tileset.

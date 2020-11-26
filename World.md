@@ -75,7 +75,7 @@ Returns the default background color of the World.
 ldtk::World::getTileset(unsigned int id) const -> const ldtk::Tileset&;
 ldtk::World::getTileset(const std::string& name) const -> const ldtk::Tileset&;
 ```
-Returns the Tileset matching the given `id` or `name`. If no Tileset is found, these methods will throw an `invalid_argument` exception.
+Returns the Tileset matching the given `id` or `name`. If no Tileset is found, an `invalid_argument` exception is thrown.
 
 ---
 
@@ -91,7 +91,7 @@ Returns a vector containing all the Levels of the World.
 ```c++
 ldtk::World::getLevel(const std::string& name) const -> const ldtk::Level&;
 ```
-Return the Level matching the given `name`. If no Level is found, this method will throw an `invalid_argument` exception.
+Return the Level matching the given `name`. If no Level is found, an `invalid_argument` exception is thrown.
 
 ---
 
@@ -100,7 +100,7 @@ Return the Level matching the given `name`. If no Level is found, this method wi
 ldtk::World::getEnum(unsigned int id) const -> const ldtk::Enum&;
 ldtk::World::getEnum(const std::string& name) const -> const ldtk::Enum&;
 ```
-Returns the Enum matching the given `id` or `name`. If no Enum is found, these methods will throw an `invalid_argument` exception.
+Returns the Enum matching the given `id` or `name`. If no Enum is found, an `invalid_argument` exception is thrown.
 
 ---
 
@@ -109,7 +109,7 @@ Returns the Enum matching the given `id` or `name`. If no Enum is found, these m
 ldtk::World::getLayerDef(unsigned int id) const -> const ldtk::LayerDef&;
 ldtk::World::getLayerDef(const std::string& name) const -> const ldtk::LayerDef&;
 ```
-Returns the LayerDef matching the given `id` or `name`. If no LayerDef is found, these methods will throw an `invalid_argument` exception.
+Returns the LayerDef matching the given `id` or `name`. If no LayerDef is found, an `invalid_argument` exception is thrown.
 
 ---
 
@@ -118,4 +118,4 @@ Returns the LayerDef matching the given `id` or `name`. If no LayerDef is found,
 ldtk::World::getEntityDef(unsigned int id) const -> const ldtk::EntityDef&;
 ldtk::World::getEntityDef(const std::string& name) const -> const ldtk::EntityDef&;
 ```
-Returns the EntityDef matching the given `id` or `name`. If no EntityDef is found, these methods will throw an `invalid_argument` exception.
+Returns the EntityDef matching the given `id` or `name`. If no EntityDef is found, an `invalid_argument` exception is thrown.
