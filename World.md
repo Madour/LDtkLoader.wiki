@@ -15,7 +15,7 @@ Default constructor.
 
 #### Methods
 
-- `World::`
+- `ldtk::World::`
   - [`loadFromFile`](#loadFromFile)
   - [`getName`](#getName)
   - [`getDefaultPivot`](#getDefaultPivot)
