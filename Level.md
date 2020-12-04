@@ -2,7 +2,7 @@
 
 ###### In file `LDtkLoader/Level.hpp`
 
-A Level represents a single map in the World. It contains one or multiple Layers.
+A Level represents a single tilemap in the World. It contains one or multiple Layers.
 
 #
 
@@ -12,6 +12,7 @@ A Level represents a single map in the World. It contains one or multiple Layers
   - [`name`](#name)
   - [`uid`](#uid)
   - [`size`](#size)
+  - [`position`](#position)
   
 ---
 
@@ -37,8 +38,16 @@ const ldtk::UIntPoint ldtk::Level::size;
 ```
 Size of the Level in pixels.
 
-#
 
+---
+
+##### position
+```c++
+const ldtk::IntPoint ldtk::Level::position;
+```
+Position in pixels of the Level in the World.
+
+#
 
 #### Methods
 

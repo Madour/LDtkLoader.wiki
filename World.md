@@ -21,6 +21,7 @@ Default constructor.
   - [`getDefaultPivot`](#getDefaultPivot)
   - [`getDefaultCellSize`](#getDefaultCellSize)
   - [`getBgColor`](#getBgColor)
+  - [`getLayout`](#getLayout)
   - [`getTileset`](#getTileset)
   - [`allLevels`](#allLevels)
   - [`getLevel`](#getLevel)
@@ -67,6 +68,14 @@ Returns the default size of a cell in the World grid. Cell dimension will be `si
 ldtk::World::getBgColor() const -> const ldtk::Color&;
 ```
 Returns the default background color of the World.
+
+---
+
+##### getLayout
+```c++
+ldtk::World::getLayout() const -> const ldtk::WorldLayout&;
+```
+Returns the layout of the world (Free, GridVania, LinearHorizontal or LinearVertical).
 
 ---
 
