@@ -98,9 +98,10 @@ Returns a vector containing all the Levels of the World.
 
 ##### getLevel
 ```c++
+ldtk::World::getLevel(unsigned int id) const -> const ldtk::Level&;
 ldtk::World::getLevel(const std::string& name) const -> const ldtk::Level&;
 ```
-Return the Level matching the given `name`. If no Level is found, an `invalid_argument` exception is thrown.
+Return the Level matching the given `ìd` or `name`. If no Level is found, an `invalid_argument` exception is thrown.
 
 ---
 

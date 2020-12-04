@@ -9,12 +9,20 @@ A Level represents a single tilemap in the World. It contains one or multiple La
 #### Properties
 
 - `ldtk::Level::`
+  - [`world`](#world)
   - [`name`](#name)
   - [`uid`](#uid)
   - [`size`](#size)
   - [`position`](#position)
   
 ---
+
+#### world
+```c++
+const ldtk::World* ldtk::Level::world;
+```
+Pointer to the World object that contains the Level.
+
 
 ##### name
 ```c++
@@ -54,6 +62,8 @@ Position in pixels of the Level in the World.
 - `ldtk::Level::`
   - [`allLayers`](#allLayers)
   - [`getLayer`](#getLayer)
+  - [`getNeighbours`](#getNeighbours)
+  - [`getNeighbourDirection`](#getNeighbourDirection)
 
 ---
 
@@ -70,3 +80,19 @@ Returns the Layer matching the given name. If no Layer is found, an `invalid_arg
 ldtk::Level::allLayers() const -> const std::vector<ldtk::Layer>&;
 ```
 Returns the vector containing all Layers of the Level.
+
+---
+
+##### getNeighbours
+```c++
+ldtk::Level::getNeighbours(const ldtk::Dir& direction) const -> std::vector<const ldtk::Level*>;
+```
+Returns a vector of **pointers** to all the neighbour Levels placed at the given direction.
+
+---
+
+##### getNeighbourDirection
+```c++
+getNeighbourDirection(const ldtk::Level& level) const -> ldtk::Dir;
+```
+Get the direction of a neighbour Level. If the given Level is not a neighbour, returns ldtk::Dir::None.
