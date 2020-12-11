@@ -133,7 +133,7 @@ Returns a vector containing all the Tiles in the Layer, ordered by their coordId
 ```c++
 ldtk::Layer::getTile(unsigned int x, unsigned int y) const -> const Tile&;
 ```
-Returns the Tile located at (x, y) grid position. Throws an `invalid_argument` exception if Tile does not exist.
+Returns the Tile located at (x, y) grid position. Returns `Tile::None` if there is no tile at the position (x, y).
 
 ---
 
