@@ -1,4 +1,4 @@
-### Class : `ldtk::Level`
+## Class : `ldtk::Level`
 
 ###### In file `LDtkLoader/Level.hpp`
 
@@ -6,7 +6,7 @@ A Level represents a single tilemap in the World. It contains one or multiple La
 
 #
 
-#### Properties
+### Properties
 
 - `ldtk::Level::`
   - [`world`](#world)
@@ -57,7 +57,7 @@ Position in pixels of the Level in the World.
 
 #
 
-#### Methods
+### Methods
 
 - `ldtk::Level::`
   - [`allLayers`](#allLayers)

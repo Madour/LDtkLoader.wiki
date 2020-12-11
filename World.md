@@ -1,4 +1,4 @@
-### Class : `ldtk::World`
+## Class : `ldtk::World`
 
 ###### In file `LDtkLoader/World.hpp`
 
@@ -6,14 +6,14 @@ A World represent the whole LDtk project and can contain one or multiple levels.
 
 #
 
-#### Constructor
+### Constructor
 
 ```c++
 ldtk::World::World()
 ```
 Default constructor.
 
-#### Methods
+### Methods
 
 - `ldtk::World::`
   - [`loadFromFile`](#loadFromFile)

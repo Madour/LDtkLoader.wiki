@@ -1,4 +1,4 @@
-### Struct : `ldtk::Tileset`
+## Struct : `ldtk::Tileset`
 
 ###### In file `LDtkLoader/Tileset.hpp`
 
@@ -6,7 +6,7 @@ A Tileset contains information about a texture used to draw tiles.
 
 #
 
-#### Properties
+### Properties
 
 - `ldtk::Tileset::`
   - [`name`](#name)

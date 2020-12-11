@@ -1,4 +1,4 @@
-### Class : `ldtk::Layer`
+## Class : `ldtk::Layer`
 
 ###### In file `LDtkLoader/Layer.hpp`
 
@@ -6,7 +6,7 @@ A Layer is a part of a Level and can contain Tiles or Entities.
 
 #
 
-#### Properties
+### Properties
 
 - `ldtk::Layer::`
     - [`level`](#level)
@@ -21,7 +21,7 @@ Pointer to the Level object that contains the Layer.
 
 #
 
-#### Methods
+### Methods
 
 - `ldtk::Level::`
     - [`getType`](#getType)
