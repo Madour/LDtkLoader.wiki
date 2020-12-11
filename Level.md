@@ -34,7 +34,7 @@ Name of the Level.
 
 ##### uid
 ```c++
-const unsigned int ldtk::Level::uid;
+const int ldtk::Level::uid;
 ```
 Unique identifier of the Level.
 
@@ -42,7 +42,7 @@ Unique identifier of the Level.
 
 ##### size
 ```c++
-const ldtk::UIntPoint ldtk::Level::size;
+const ldtk::IntPoint ldtk::Level::size;
 ```
 Size of the Level in pixels.
 

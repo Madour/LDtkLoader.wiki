@@ -59,7 +59,7 @@ Returns the name of the Layer.
 
 ##### getCellSize
 ```c++
-ldtk::Layer::getCellSize() const -> unsigned int;
+ldtk::Layer::getCellSize() const -> int;
 ```
 Returns the size of grid cells (cell_size x cell_size) 
 
@@ -67,7 +67,7 @@ Returns the size of grid cells (cell_size x cell_size)
 
 ##### getGridSize
 ```c++
-ldtk::Layer::getGridSize() const -> const ldtk::UIntPoint&;
+ldtk::Layer::getGridSize() const -> const ldtk::IntPoint&;
 ```
 Returns the size of the grid in cells (not in pixels).
 
@@ -131,7 +131,7 @@ Returns a vector containing all the Tiles in the Layer, ordered by their coordId
 
 ##### getTile
 ```c++
-ldtk::Layer::getTile(unsigned int x, unsigned int y) const -> const Tile&;
+ldtk::Layer::getTile(int x, int y) const -> const Tile&;
 ```
 Returns the Tile located at (x, y) grid position. Returns `Tile::None` if there is no tile at the position (x, y).
 
