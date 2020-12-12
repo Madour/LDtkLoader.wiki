@@ -84,7 +84,7 @@ Returns the layout of the world (Free, GridVania, LinearHorizontal or LinearVert
 ldtk::World::getTileset(int id) const -> const ldtk::Tileset&;
 ldtk::World::getTileset(const std::string& name) const -> const ldtk::Tileset&;
 ```
-Returns the Tileset matching the given `id` or `name`. If no Tileset is found, the program prints an error message and exits.
+Returns the Tileset matching the given `id` or `name`. If no Tileset is found, an `invalid_argument` exception is thrown.
 
 ---
 
@@ -101,7 +101,7 @@ Returns a vector containing all the Levels of the World.
 ldtk::World::getLevel(int id) const -> const ldtk::Level&;
 ldtk::World::getLevel(const std::string& name) const -> const ldtk::Level&;
 ```
-Return the Level matching the given `ìd` or `name`. If no Level is found, the program prints an error message and exits.
+Return the Level matching the given `ìd` or `name`. If no Level is found, an `invalid_argument` exception is thrown.
 
 ---
 
@@ -110,7 +110,7 @@ Return the Level matching the given `ìd` or `name`. If no Level is found, the p
 ldtk::World::getEnum(int id) const -> const ldtk::Enum&;
 ldtk::World::getEnum(const std::string& name) const -> const ldtk::Enum&;
 ```
-Returns the Enum matching the given `id` or `name`. If no Enum is found, the program prints an error message and exits.
+Returns the Enum matching the given `id` or `name`. If no Enum is found, an `invalid_argument` exception is thrown.
 
 ---
 
@@ -119,7 +119,7 @@ Returns the Enum matching the given `id` or `name`. If no Enum is found, the pro
 ldtk::World::getLayerDef(int id) const -> const ldtk::LayerDef&;
 ldtk::World::getLayerDef(const std::string& name) const -> const ldtk::LayerDef&;
 ```
-Returns the LayerDef matching the given `id` or `name`. If no LayerDef is found, the program prints an error message and exits.
+Returns the LayerDef matching the given `id` or `name`. If no LayerDef is found, an `invalid_argument` exception is thrown.
 
 ---
 
@@ -128,4 +128,4 @@ Returns the LayerDef matching the given `id` or `name`. If no LayerDef is found,
 ldtk::World::getEntityDef(int id) const -> const ldtk::EntityDef&;
 ldtk::World::getEntityDef(const std::string& name) const -> const ldtk::EntityDef&;
 ```
-Returns the EntityDef matching the given `id` or `name`. If no EntityDef is found, the program prints an error message and exits.
+Returns the EntityDef matching the given `id` or `name`. If no EntityDef is found, an `invalid_argument` exception is thrown.
