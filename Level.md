@@ -14,6 +14,7 @@ A Level represents a single tilemap in the World. It contains one or multiple La
   - [`uid`](#uid)
   - [`size`](#size)
   - [`position`](#position)
+  - [`bg_color`](#bg_color)
   
 ---
 
@@ -54,6 +55,14 @@ Size of the Level in pixels.
 const ldtk::IntPoint ldtk::Level::position;
 ```
 Position in pixels of the Level in the World.
+
+---
+
+##### bg_color
+```c++
+const ldtk::Color ldtk::Level::bg_color;
+```
+Background color of the Level.
 
 #
 
