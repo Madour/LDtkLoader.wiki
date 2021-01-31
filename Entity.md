@@ -18,8 +18,8 @@ Contains data of a single Entity
   - [`hasIcon`](#hasIcon)
   - [`getIconTileset`](#getIconTileset)
   - [`getIconTexturePos`](#getIconTexturePos)
-  - [`getField<T>`](#getField<T>)
-  - [`getArrayField<T>`](#getArrayField<T>)
+  - [`getField<T>`](#getFieldt)
+  - [`getArrayField<T>`](#getArrayFieldt)
 
 ---
 
