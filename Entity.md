@@ -18,6 +18,8 @@ Contains data of a single Entity
   - [`hasIcon`](#hasIcon)
   - [`getIconTileset`](#getIconTileset)
   - [`getIconTexturePos`](#getIconTexturePos)
+  - [`getField<T>`](#getField<T>)
+  - [`getArrayField<T>`](#getArrayField<T>)
 
 ---
 
@@ -90,5 +92,33 @@ Returns the tileset that contains this Entity's tile/icon.
 ldtk::Entity::getIconTexturePos() const -> ldtk::IntPoint;
 ```
 Returns texture coordinates of the tile/icon in the Tileset.
+
+---
+
+##### getField<T>
+```c++
+template <typename T>
+ldtk::Entity::getField<T>(const std::string name) const -> const ldtk::Field<T>&;
+```
+Returns the field matching the given name and type. Returned field can be null.
+
+For example, if your entity has a field of type color named "blood_color", you can do : 
+
+```c++
+const auto& field = my_entity.getField<ldtk::Color>("blood_color");
+if (!field.is_null()) {
+    // do something with field.value()
+}
+```
+
+---
+
+##### getArrayField<T>
+```c++
+template <typename T>
+ldtk::Entity::getArrayField<T>(const std::string name) const -> const ldtk::ArrayField<T>&;
+```
+Returns the array field matching the given name and type. `ldtk::ArrayField<T>` is actually a `std::vector<ldtk::Field<T>>`
+and can be iterated over like a normal vector. Fields can be null.
 
 ---
