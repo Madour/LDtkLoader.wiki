@@ -95,7 +95,7 @@ Returns texture coordinates of the tile/icon in the Tileset.
 
 ---
 
-##### getField<T>
+##### getField\<T\>
 ```c++
 template <typename T>
 ldtk::Entity::getField<T>(const std::string name) const -> const ldtk::Field<T>&;
@@ -113,7 +113,7 @@ if (!field.is_null()) {
 
 ---
 
-##### getArrayField<T>
+##### getArrayField\<T\>
 ```c++
 template <typename T>
 ldtk::Entity::getArrayField<T>(const std::string name) const -> const ldtk::ArrayField<T>&;
