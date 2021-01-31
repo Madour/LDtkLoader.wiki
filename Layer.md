@@ -23,7 +23,7 @@ Pointer to the Level object that contains the Layer.
 
 ### Methods
 
-- `ldtk::Level::`
+- `ldtk::Layer::`
     - [`getType`](#getType)
     - [`getName`](#getName)
     - [`getCellSize`](#getCellSize)
@@ -36,6 +36,7 @@ Pointer to the Level object that contains the Layer.
     - [`getTileset`](#getTileset)
     - [`allTiles`](#allTiles)
     - [`getTile`](#getTile)
+    - [`getIntGridValue`](#getIntGridValue)
     - [`hasEntity`](#hasEntity)
     - [`getEntities`](#getEntities)
 
@@ -75,7 +76,7 @@ Returns the size of the grid in cells (not in pixels).
 
 ##### getOffset
 ```c++
-ldtk::Layer::getOffset() const -> const lstk::IntPoint&;
+ldtk::Layer::getOffset() const -> const ldtk::IntPoint&;
 ```
 Returns Layer position offset in pixels.
 
@@ -83,7 +84,7 @@ Returns Layer position offset in pixels.
 
 ##### setOffset
 ```c++
-ldtk::Layer::setOffset(const lstk::IntPoint& offset) const;
+ldtk::Layer::setOffset(const ldtk::IntPoint& offset) const;
 ```
 Set the offset position of the Layer.
 
@@ -133,7 +134,15 @@ Returns a vector containing all the Tiles in the Layer, ordered by their coordId
 ```c++
 ldtk::Layer::getTile(int x, int y) const -> const Tile&;
 ```
-Returns the Tile located at (x, y) grid position. Returns `Tile::None` if there is no tile at the position (x, y).
+Returns the Tile located at (x, y) grid position. Returns `Tile::None` if there is none.
+
+---
+
+##### getIntGridValue
+```c++
+ldtk::Layer::getIntGridValue(int x, int y) const -> const IntGridValue&;
+```
+Returns the IntGrid value located at (x, y) grid position. Returns `IntGridValue::None` if there is none.
 
 ---
 

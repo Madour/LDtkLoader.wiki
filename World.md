@@ -51,7 +51,7 @@ Returns the name of the World, which is the name of the LDtk file.
 ```c++
 ldtk::World::getDefaultPivot() const -> ldtk::FloatPoint;
 ```
-Returns the default pivot, a point between (0.0, 0.0) and (1.0, 1.0).
+Returns the default pivot, a point from (0.f, 0.f) to (1.f, 1.f).
 
 ---
 

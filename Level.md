@@ -71,6 +71,8 @@ Background color of the Level.
 - `ldtk::Level::`
   - [`allLayers`](#allLayers)
   - [`getLayer`](#getLayer)
+  - [`hasBgImage`](#hasBgImage)
+  - [`getBgImage`](#getBgImage)
   - [`getNeighbours`](#getNeighbours)
   - [`getNeighbourDirection`](#getNeighbourDirection)
 
@@ -92,9 +94,25 @@ Returns the vector containing all Layers of the Level.
 
 ---
 
+##### hasBgImage
+```c++
+ldtk::Level::hasBgImage() const -> bool;
+```
+Returns true if the Level has a background image, returns false otherwise.
+
+---
+
+##### getBgImage
+```c++
+ldtk::Level::getBgImage() const -> const ldtk::BgImage&;
+```
+Returns the background image data of the Level : image path, position, scale and crop.
+
+---
+
 ##### getNeighbours
 ```c++
-ldtk::Level::getNeighbours(const ldtk::Dir& direction) const -> std::vector<const ldtk::Level*>;
+ldtk::Level::getNeighbours(const ldtk::Dir& direction) const -> const std::vector<const ldtk::Level*>&;
 ```
 Returns a vector of **pointers** to all the neighbour Levels placed at the given direction.
 
