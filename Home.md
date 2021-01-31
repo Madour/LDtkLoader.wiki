@@ -13,4 +13,3 @@ Documentation index :
 - [[Entity]]
 - [[Enum]]
 - [[Data types]]
-- [[LayerDef and EntityDef]]
