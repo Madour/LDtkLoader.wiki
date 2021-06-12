@@ -72,3 +72,58 @@ Spacing in pixels between tiles in the Tileset
 const int ldtk::Tileset::padding;
 ```
 Padding in pixels to the first row and column of tiles in the Tileset.
+
+#
+
+### Methods
+
+- `ldtk::Tileset::`
+  - [`getTileTexturePos`](#getTileTexturePos)
+  - [`getTileData`](#getTileData)
+  - [`hasTags`](#hasTags)
+  - [`getTagsEnum`](#getTagsEnum)
+  - [`getTilesWithTag`](#getTilesWithTag)
+
+---
+
+##### getTileTexturePos
+```c++
+ldtk::Tileset::getTileTexturePos(int tile_id) const -> ldtk::IntPoint;
+```
+Returns the texture coordinates of the tile ID.
+
+---
+
+##### getTileData
+```c++
+ldtk::Tileset::getTileData(int tile_id) const -> const std::string&;
+```
+Returns the custom data of the tile ID.
+
+---
+
+##### hasTags
+```c++
+ldtk::Tileset::hasTags() const -> bool;
+```
+Returns true if the Tileset has enum tags associated to tiles, false otherwise.
+
+---
+
+##### getTagsEnum
+```c++
+ldtk::Tileset::getTagsEnum() const -> const Enum&;
+```
+Returns the Enum type used by this Tileset's tags.
+
+---
+
+##### getTilesWithTag
+```c++
+ldtk::Tileset::getTilesWithTag(const ldtk::EnumValue& enumvalue) const -> const std::vector<int>&;
+```
+Get a vector of all tiles ID tagged with a given EnumValue.
+
+Throws and exception if the enumvalue argument does not have the right Enum type.
+
+---
