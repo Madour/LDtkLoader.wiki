@@ -17,11 +17,12 @@ Default constructor.
 
 - `ldtk::World::`
   - [`loadFromFile`](#loadFromFile)
-  - [`getName`](#getName)
+  - [`getFilePath`](#getName)
   - [`getDefaultPivot`](#getDefaultPivot)
   - [`getDefaultCellSize`](#getDefaultCellSize)
   - [`getBgColor`](#getBgColor)
   - [`getLayout`](#getLayout)
+  - [`allTilesets`](#allTilesets)
   - [`getTileset`](#getTileset)
   - [`allLevels`](#allLevels)
   - [`getLevel`](#getLevel)
@@ -39,17 +40,17 @@ Load a LDtk project from a given file path. After this method is executed, every
 
 ---
 
-##### getName
+##### getFilePath
 ```c++
-ldtk::World::getName() const -> const std::string&;
+ldtk::World::getFilePath() const -> const ldtk::FilePath&;
 ```
-Returns the name of the World, which is the name of the LDtk file.
+Returns the path of the file from which the World was loaded.
 
 ---
 
 ##### getDefaultPivot
 ```c++
-ldtk::World::getDefaultPivot() const -> ldtk::FloatPoint;
+ldtk::World::getDefaultPivot() const -> const ldtk::FloatPoint&;
 ```
 Returns the default pivot, a point from (0.f, 0.f) to (1.f, 1.f).
 
@@ -76,6 +77,14 @@ Returns the default background color of the World.
 ldtk::World::getLayout() const -> const ldtk::WorldLayout&;
 ```
 Returns the layout of the world (Free, GridVania, LinearHorizontal or LinearVertical).
+
+---
+
+##### allTilesets
+```c++
+ldtk::World::allTilesets() const -> const std::vector<ldtk::Tileset>&;
+```
+Returns a vector containing all the Tilesets of the World.
 
 ---
 
