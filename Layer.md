@@ -38,7 +38,9 @@ Pointer to the Level object that contains the Layer.
     - [`getTile`](#getTile)
     - [`getIntGridValue`](#getIntGridValue)
     - [`hasEntity`](#hasEntity)
-    - [`getEntities`](#getEntities)
+    - [`allEntities`](#allEntities)
+    - [`getEntitiesByName`](#getEntitiesByName)
+    - [`getEntitiesByTag`](#getEntitiesByTag)
 
 ---
 
@@ -154,10 +156,37 @@ Returns `true` if Layer has an Entity named `<name>`; returns `false` otherwise.
 
 ---
 
-##### getEntities
+##### allEntities
 ```c++
-ldtk::Layer::getEntities(const std::string& name) const -> const std::vector<Entity>&;
+ldtk::Layer::allEntities() const -> const std::vector<Entity>&;
 ```
-Returns a vector containing all the Entities named `<name>`.
+Returns a vector containing all Entities of the Layer.
+
+---
+
+##### getEntitiesByName
+```c++
+ldtk::Layer::getEntitiesByName(const std::string& name) const -> const std::vector<std::reference_wrapper<Entity>>&;
+```
+Returns a vector containing  reference wrappers of Entities named `<name>`.
+
+Because the returned vector contains reference wrappers, using `auto` won't work like expected,
+you have to explicitly specify the type when iterating :
+
+```c++
+for (const ldtk::Entity& door : layer.getEntitiesByName("Door")) {
+    // ...
+}
+```
+
+---
+
+##### getEntitiesByTag
+```c++
+ldtk::Layer::getEntitiesByTag(const std::string& tag) const -> const std::vector<Entity>&;
+```
+Returns a vector containing  reference wrappers of Entities tagged with `<tag>`.
+
+Like for `getEntitiesByName`, you also have to explicitly specify the type `ldtk::Entity` when iterating here.
 
 ---
