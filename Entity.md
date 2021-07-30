@@ -4,6 +4,10 @@
 
 Contains data of a single Entity
 
+Note : To get the correct sprite data of the Entity as it is shown in the editor, 
+you should use `hasTile` to check if the Entity has a sprite, and then `getTileset` and `getTextureRect` to get the data.  
+In case you want to get the Icon of the Entity, you should use `hasIcon`, `getIconTileset` and `getIconTexturePos` to get the data.
+
 #
 
 ### Methods
@@ -15,6 +19,9 @@ Contains data of a single Entity
   - [`getGridPosition`](#getGridPosition)
   - [`getColor`](#getColor)
   - [`getPivot`](#getPivot)
+  - [`hasTile`](#hasTile)
+  - [`getTileset`](#getTileset)
+  - [`getTextureRect`](#getTextureRect)
   - [`hasIcon`](#hasIcon)
   - [`getIconTileset`](#getIconTileset)
   - [`getIconTexturePos`](#getIconTexturePos)
@@ -71,11 +78,35 @@ Returns the pivot of the Entity, a point from (0.f, 0.f) to (1.f, 1.f).
 
 ---
 
+##### hasTile
+```c++
+ldtk::Entity::hasTile() const -> bool;
+```
+Returns true if the Entity has a tile associated to it, returns false otherwise.
+
+---
+
+##### getTileset
+```c++
+ldtk::Entity::getTileset() const -> const ldtk::Tileset&;
+```
+Returns the Tileset that contains this Entity's tile.
+
+---
+
+##### getTextureRect
+```c++
+ldtk::Entity::getTextureRect() const -> ldtk::IntPoint;
+```
+Returns texture rectangle of this Entity's tile in the Tileset.
+
+---
+
 ##### hasIcon
 ```c++
 ldtk::Entity::hasIcon() const -> bool;
 ```
-Returns true if the Entity has a tile/icon associated to it, returns false otherwise.
+Returns true if the Entity has an icon associated to it, returns false otherwise.
 
 ---
 
@@ -83,7 +114,7 @@ Returns true if the Entity has a tile/icon associated to it, returns false other
 ```c++
 ldtk::Entity::getIconTileset() const -> const ldtk::Tileset&;
 ```
-Returns the tileset that contains this Entity's tile/icon.
+Returns the tileset that contains this Entity's icon.
 
 ---
 
@@ -91,7 +122,7 @@ Returns the tileset that contains this Entity's tile/icon.
 ```c++
 ldtk::Entity::getIconTexturePos() const -> ldtk::IntPoint;
 ```
-Returns texture coordinates of the tile/icon in the Tileset.
+Returns texture coordinates of the icon in the Tileset.
 
 ---
 
