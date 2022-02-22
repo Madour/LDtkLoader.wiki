@@ -26,6 +26,7 @@ Pointer to the Level object that contains the Layer.
 - `ldtk::Layer::`
     - [`getType`](#getType)
     - [`getName`](#getName)
+    - [`isVisible`](#isVisible)
     - [`getCellSize`](#getCellSize)
     - [`getGridSize`](#getGridSize)
     - [`getOffset`](#getOffset)
@@ -58,11 +59,19 @@ Returns the name of the Layer.
 
 ---
 
+##### isVisible
+```c++
+ldtk::Layer::isVisible() const -> bool;
+```
+Returns `true` if the Layer is visible in the editor, `false` otherwise.
+
+---
+
 ##### getCellSize
 ```c++
 ldtk::Layer::getCellSize() const -> int;
 ```
-Returns the size of grid cells (cell_size x cell_size) 
+Returns the size of grid cells (cell_size x cell_size). 
 
 ---
 
@@ -78,7 +87,7 @@ Returns the size of the grid in cells (not in pixels).
 ```c++
 ldtk::Layer::getOffset() const -> const ldtk::IntPoint&;
 ```
-Returns Layer position offset in pixels.
+Returns Layer total offset in pixels.
 
 ---
 
@@ -110,7 +119,7 @@ Returns the Tileset used by the Layer. Throws an `invalid_argument` exception if
 ```c++
 ldtk::Layer::allTiles() const -> const std::vector<ldtk::Tile>&;
 ```
-Returns a vector containing all the Tiles in the Layer, ordered by their coordId.
+Returns a vector containing all the Tiles in the Layer, ordered correctly.
 
 ---
 
@@ -118,7 +127,7 @@ Returns a vector containing all the Tiles in the Layer, ordered by their coordId
 ```c++
 ldtk::Layer::getTile(int x, int y) const -> const Tile&;
 ```
-Returns the Tile located at (x, y) grid position. Returns `Tile::None` if there is none.
+Returns the Tile located at (x, y) grid position. Returns `ldtk::Tile::None` if there is none.
 
 ---
 
@@ -126,7 +135,7 @@ Returns the Tile located at (x, y) grid position. Returns `Tile::None` if there 
 ```c++
 ldtk::Layer::getIntGridValue(int x, int y) const -> const IntGridValue&;
 ```
-Returns the IntGrid value located at (x, y) grid position. Returns `IntGridValue::None` if there is none.
+Returns the IntGrid value located at (x, y) grid position. Returns `ldtk::IntGridValue::None` if there is none.
 
 ---
 
