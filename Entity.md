@@ -19,8 +19,8 @@ In case you want to get the Icon of the Entity, you should use `hasIcon`, `getIc
   - [`getGridPosition`](#getGridPosition)
   - [`getColor`](#getColor)
   - [`getPivot`](#getPivot)
-  - [`hasTile`](#hasTile)
-  - [`getTileset`](#getTileset)
+  - [`hasSprite`](#hasSprite)
+  - [`getTexturePath`](#getTexturePath)
   - [`getTextureRect`](#getTextureRect)
   - [`hasIcon`](#hasIcon)
   - [`getIconTileset`](#getIconTileset)
@@ -78,51 +78,27 @@ Returns the pivot of the Entity, a point from (0.f, 0.f) to (1.f, 1.f).
 
 ---
 
-##### hasTile
+##### hasSprite
 ```c++
-ldtk::Entity::hasTile() const -> bool;
+ldtk::Entity::hasSprite() const -> bool;
 ```
-Returns true if the Entity has a tile associated to it, returns false otherwise.
+Returns true if the Entity has a sprite associated to it, returns false otherwise.
 
 ---
 
-##### getTileset
+##### getTexturePath
 ```c++
-ldtk::Entity::getTileset() const -> const ldtk::Tileset&;
+ldtk::Entity::getTexturePath() const -> const std::string&;
 ```
-Returns the Tileset that contains this Entity's tile.
+Returns the path to the texture of the sprite.
 
 ---
 
 ##### getTextureRect
 ```c++
-ldtk::Entity::getTextureRect() const -> ldtk::IntPoint;
+ldtk::Entity::getTextureRect() const -> const ldtk::IntRect&;
 ```
-Returns texture rectangle of this Entity's tile in the Tileset.
-
----
-
-##### hasIcon
-```c++
-ldtk::Entity::hasIcon() const -> bool;
-```
-Returns true if the Entity has an icon associated to it, returns false otherwise.
-
----
-
-##### getIconTileset
-```c++
-ldtk::Entity::getIconTileset() const -> const ldtk::Tileset&;
-```
-Returns the tileset that contains this Entity's icon.
-
----
-
-##### getIconTexturePos
-```c++
-ldtk::Entity::getIconTexturePos() const -> ldtk::IntPoint;
-```
-Returns texture coordinates of the icon in the Tileset.
+Returns the texture rectangle of this Entity's sprite.
 
 ---
 
