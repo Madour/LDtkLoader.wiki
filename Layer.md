@@ -29,9 +29,7 @@ Pointer to the Level object that contains the Layer.
     - [`getCellSize`](#getCellSize)
     - [`getGridSize`](#getGridSize)
     - [`getOffset`](#getOffset)
-    - [`setOffset`](#setOffset)
     - [`getOpacity`](#getOpacity)
-    - [`setOpacity`](#setOpacity)
     - [`hasTileset`](#hasTileset)
     - [`getTileset`](#getTileset)
     - [`allTiles`](#allTiles)
@@ -84,27 +82,11 @@ Returns Layer position offset in pixels.
 
 ---
 
-##### setOffset
-```c++
-ldtk::Layer::setOffset(const ldtk::IntPoint& offset) const;
-```
-Set the offset position of the Layer.
-
----
-
 ##### getOpacity
 ```c++
 ldtk::Layer::getOpacity() const -> float;
 ```
 Returns Layer opacity.
-
----
-
-##### setOpacity
-```c++
-ldtk::Layer::setOpacity(float opacity) const;
-```
-Set the opacity of the Layer.
 
 ---
 
