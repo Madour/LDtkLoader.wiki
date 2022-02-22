@@ -22,9 +22,6 @@ In case you want to get the Icon of the Entity, you should use `hasIcon`, `getIc
   - [`hasSprite`](#hasSprite)
   - [`getTexturePath`](#getTexturePath)
   - [`getTextureRect`](#getTextureRect)
-  - [`hasIcon`](#hasIcon)
-  - [`getIconTileset`](#getIconTileset)
-  - [`getIconTexturePos`](#getIconTexturePos)
   - [`getField<T>`](#getFieldt)
   - [`getArrayField<T>`](#getArrayFieldt)
 
