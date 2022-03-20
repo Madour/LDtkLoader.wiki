@@ -6,6 +6,7 @@ If you are looking for the official LDtk json docs, you can find them there : ht
 
 Documentation index : 
 
+- [[Project]]
 - [[World]]
 - [[Tileset]]
 - [[Level]]

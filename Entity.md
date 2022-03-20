@@ -10,6 +10,21 @@ In case you want to get the Icon of the Entity, you should use `hasIcon`, `getIc
 
 #
 
+### Properties
+
+- `ldtk::Entity::`
+  - [`iid`](#iid)
+
+---
+
+##### iid
+```c++
+const std::string ldtk::Entity::iid;
+```
+Unique instance ID of the Entity.
+
+#
+
 ### Methods
 
 - `ldtk::Entity::`

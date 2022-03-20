@@ -2,16 +2,24 @@
 
 ###### In file `LDtkLoader/World.hpp`
 
-A World represent the whole LDtk project and can contain one or multiple levels.
+A World represents one world in the LDtk project and can contain one or multiple levels.
 
 #
 
-### Constructor
+### Properties
 
+- `ldtk::World::`
+  - [`iid`](#iid)
+
+---
+
+##### iid
 ```c++
-ldtk::World::World()
+const std::string ldtk::World::iid;
 ```
-Default constructor.
+Unique instance ID of the World.
+
+#
 
 ### Methods
 

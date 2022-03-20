@@ -10,6 +10,7 @@ A Layer is a part of a Level and can contain Tiles or Entities.
 
 - `ldtk::Layer::`
     - [`level`](#level)
+    - [`iid`](#iid)
 
 ---
 
@@ -18,6 +19,14 @@ A Layer is a part of a Level and can contain Tiles or Entities.
 const ldtk::Level* ldtk::Layer::level;
 ```
 Pointer to the Level object that contains the Layer.
+
+---
+
+##### iid
+```c++
+const std::string ldtk::Layer::iid;
+```
+Unique instance ID of the Layer.
 
 #
 

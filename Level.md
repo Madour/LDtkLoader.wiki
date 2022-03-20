@@ -11,6 +11,7 @@ A Level represents a single tilemap in the World. It contains one or multiple La
 - `ldtk::Level::`
   - [`world`](#world)
   - [`name`](#name)
+  - [`ìid`](#iid)
   - [`uid`](#uid)
   - [`size`](#size)
   - [`position`](#position)
@@ -30,6 +31,14 @@ Pointer to the World object that contains the Level.
 const std::string ldtk::Level::name;
 ```
 Name of the Level.
+
+---
+
+##### iid
+```c++
+const std::string ldtk::Level::iid;
+```
+Unique instance ID of the Level.
 
 ---
 
