@@ -6,6 +6,11 @@ A Tileset contains information about a texture used to draw tiles.
 
 #
 
+* [Properties](#Properties)
+* [Methods](#Methods)
+
+#
+
 ### Properties
 
 - `ldtk::Tileset::`

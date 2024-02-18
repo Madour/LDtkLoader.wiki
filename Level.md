@@ -6,6 +6,11 @@ A Level represents a single tilemap in the World. It contains one or multiple La
 
 #
 
+* [Properties](#Properties)
+* [Methods](#Methods)
+
+#
+
 ### Properties
 
 - `ldtk::Level::`
@@ -129,6 +134,49 @@ Returns a vector of **pointers** to all the neighbour Levels placed at the given
 
 ##### getNeighbourDirection
 ```c++
-getNeighbourDirection(const ldtk::Level& level) const -> ldtk::Dir;
+ldtk::Level::getNeighbourDirection(const ldtk::Level& level) const -> ldtk::Dir;
 ```
-Get the direction of a neighbour Level. If the given Level is not a neighbour, returns ldtk::Dir::None.
+Get the direction of a neighbour Level. If the given Level is not a neighbour, returns `ldtk::Dir::None`.
+
+---
+
+##### getField\<T\>
+```c++
+template <typename T>
+ldtk::Level::getField<T>(const std::string& name) const -> const ldtk::Field<T>&;
+```
+Returns the field matching the given name and type. Returned field can be null.
+
+`T` can either be a `ldtk::FieldType` value, or one of the following types: `int`, `float`, `bool`, `std::string`, `ldtk::Color` , `ldtk::Point`, `ldtk::Enum`, `ldtk::FilePath`.
+
+For example, if your entity has a field of type color named "hair_color", you can either do :
+
+```c++
+const auto& field = my_entity.getField<ldtk::Color>("hair_color");
+if (!field.is_null()) {
+    // do something with field.value()
+}
+```
+
+or
+
+```c++
+const auto& field = my_entity.getField<ldtk::FieldType::Color>("hair_color");
+if (!field.is_null()) {
+    // do something with field.value()
+}
+```
+
+---
+
+##### getArrayField\<T\>
+```c++
+template <typename T>
+ldtk::Level::getArrayField<T>(const std::string& name) const -> const ldtk::ArrayField<T>&;
+```
+Returns the array field matching the given name and type. `ldtk::ArrayField<T>` is actually a `std::vector<ldtk::Field<T>>`
+and can be iterated over like a normal vector. Fields can be null.
+
+`T` can be one of the following types: `int`, `float`, `bool`, `std::string`, `ldtk::Color` , `ldtk::Point`, `ldtk::Enum`, `ldtk::FilePath`.
+
+---

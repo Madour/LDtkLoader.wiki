@@ -10,6 +10,7 @@ Documentation index :
 - [[World]]
 - [[Tileset]]
 - [[Level]]
+    - [[BgImage]]
 - [[Layer]]
 - [[Entity]]
 - [[Enum]]

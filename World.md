@@ -6,6 +6,11 @@ A World represents one world in the LDtk project and can contain one or multiple
 
 #
 
+* [Properties](#Properties)
+* [Methods](#Methods)
+
+#
+
 ### Properties
 
 - `ldtk::World::`
@@ -24,8 +29,7 @@ Unique instance ID of the World.
 ### Methods
 
 - `ldtk::World::`
-  - [`loadFromFile`](#loadFromFile)
-  - [`getFilePath`](#getName)
+  - [`getName`](#getName)
   - [`getDefaultPivot`](#getDefaultPivot)
   - [`getDefaultCellSize`](#getDefaultCellSize)
   - [`getBgColor`](#getBgColor)
@@ -40,19 +44,11 @@ Unique instance ID of the World.
 
 ---
 
-##### loadFromFile
+##### getName
 ```c++
-ldtk::World::loadFromFile(const std::string& filepath);
+ldtk::World::getName() const -> const std::string&;
 ```
-Load a LDtk project from a given file path. After this method is executed, everything will be loaded in the World object.
-
----
-
-##### getFilePath
-```c++
-ldtk::World::getFilePath() const -> const ldtk::FilePath&;
-```
-Returns the path of the file from which the World was loaded.
+Returns the name of the World.
 
 ---
 

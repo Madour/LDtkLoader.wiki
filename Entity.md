@@ -117,14 +117,25 @@ Returns the texture rectangle of this Entity's sprite.
 ##### getField\<T\>
 ```c++
 template <typename T>
-ldtk::Entity::getField<T>(const std::string name) const -> const ldtk::Field<T>&;
+ldtk::Entity::getField<T>(const std::string& name) const -> const ldtk::Field<T>&;
 ```
 Returns the field matching the given name and type. Returned field can be null.
 
-For example, if your entity has a field of type color named "blood_color", you can do : 
+`T` can either be a `ldtk::FieldType` value, or one of the following types: `int`, `float`, `bool`, `std::string`, `ldtk::Color` , `ldtk::Point`, `ldtk::Enum`, `ldtk::FilePath`.
+
+For example, if your entity has a field of type color named "hair_color", you can either do :
 
 ```c++
-const auto& field = my_entity.getField<ldtk::Color>("blood_color");
+const auto& field = my_entity.getField<ldtk::Color>("hair_color");
+if (!field.is_null()) {
+    // do something with field.value()
+}
+```
+
+or
+
+```c++
+const auto& field = my_entity.getField<ldtk::FieldType::Color>("hair_color");
 if (!field.is_null()) {
     // do something with field.value()
 }
@@ -135,9 +146,11 @@ if (!field.is_null()) {
 ##### getArrayField\<T\>
 ```c++
 template <typename T>
-ldtk::Entity::getArrayField<T>(const std::string name) const -> const ldtk::ArrayField<T>&;
+ldtk::Entity::getArrayField<T>(const std::string& name) const -> const ldtk::ArrayField<T>&;
 ```
 Returns the array field matching the given name and type. `ldtk::ArrayField<T>` is actually a `std::vector<ldtk::Field<T>>`
 and can be iterated over like a normal vector. Fields can be null.
+
+`T` can be one of the following types: `int`, `float`, `bool`, `std::string`, `ldtk::Color` , `ldtk::Point`, `ldtk::Enum`, `ldtk::FilePath`.
 
 ---
