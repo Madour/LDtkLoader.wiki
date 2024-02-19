@@ -1,6 +1,6 @@
-## Class : `ldtk::Entity`
+# Class : `ldtk::Entity`
 
-###### In file `LDtkLoader/Entity.hpp`
+### In file `LDtkLoader/Entity.hpp`
 
 Contains data of a single Entity
 
@@ -8,113 +8,85 @@ Note : To get the correct sprite data of the Entity as it is shown in the editor
 you should use `hasTile` to check if the Entity has a sprite, and then `getTileset` and `getTextureRect` to get the data.  
 In case you want to get the Icon of the Entity, you should use `hasIcon`, `getIconTileset` and `getIconTexturePos` to get the data.
 
-#
+## Properties
 
-### Properties
+- [`iid`](#iid)
 
-- `ldtk::Entity::`
-  - [`iid`](#iid)
-
----
-
-##### iid
+### iid
 ```c++
 const std::string ldtk::Entity::iid;
 ```
 Unique instance ID of the Entity.
 
-#
+## Methods
 
-### Methods
+- [`getName`](#getName)
+- [`getSize`](#getSize)
+- [`getPosition`](#getPosition)
+- [`getGridPosition`](#getGridPosition)
+- [`getColor`](#getColor)
+- [`getPivot`](#getPivot)
+- [`hasSprite`](#hasSprite)
+- [`getTexturePath`](#getTexturePath)
+- [`getTextureRect`](#getTextureRect)
+- [`getField<T>`](#getFieldt)
+- [`getArrayField<T>`](#getArrayFieldt)
 
-- `ldtk::Entity::`
-  - [`getName`](#getName)
-  - [`getSize`](#getSize)
-  - [`getPosition`](#getPosition)
-  - [`getGridPosition`](#getGridPosition)
-  - [`getColor`](#getColor)
-  - [`getPivot`](#getPivot)
-  - [`hasSprite`](#hasSprite)
-  - [`getTexturePath`](#getTexturePath)
-  - [`getTextureRect`](#getTextureRect)
-  - [`getField<T>`](#getFieldt)
-  - [`getArrayField<T>`](#getArrayFieldt)
-
----
-
-##### getName
+### getName
 ```c++
 ldtk::Entity::getName() const -> const std::string&;
 ```
 Returns the name of the Entity.
 
----
-
-##### getSize
+### getSize
 ```c++
 ldtk::Entity::getSize() const -> const ldtk::IntPoint&;
 ```
-Returns the size of the Entity.
+Returns the size in pixels of the Entity.
 
----
-
-##### getPosition
+### getPosition
 ```c++
 ldtk::Entity::getPosition() const -> const ldtk::IntPoint&;
 ```
 Returns the position in pixels of the Entity.
 
----
-
-##### getGridPosition
+### getGridPosition
 ```c++
 ldtk::Entity::getGridPosition() const -> const ldtk::IntPoint&;
 ```
 Returns the position in grid coordinates of the Entity.
 
----
-
-##### getColor
+### getColor
 ```c++
 ldtk::Entity::getColor() const -> const ldtk::Color&;
 ```
 Returns the color of the Entity.
 
----
-
-##### getPivot
+### getPivot
 ```c++
 ldtk::Entity::getPivot() const -> const ldtk::FloatPoint&;
 ```
 Returns the pivot of the Entity, a point from (0.f, 0.f) to (1.f, 1.f).
 
----
-
-##### hasSprite
+### hasSprite
 ```c++
 ldtk::Entity::hasSprite() const -> bool;
 ```
 Returns true if the Entity has a sprite associated to it, returns false otherwise.
 
----
-
-##### getTexturePath
+### getTexturePath
 ```c++
 ldtk::Entity::getTexturePath() const -> const std::string&;
 ```
-Returns the path to the texture of the sprite.
+Returns the path to the texture of the sprite. Returns an empty string if the Entity has no sprite.
 
----
-
-##### getTextureRect
+### getTextureRect
 ```c++
 ldtk::Entity::getTextureRect() const -> const ldtk::IntRect&;
 ```
 Returns the texture rectangle of this Entity's sprite.
 
----
-
-##### getField\<T\>
+### getField\<T\>
 ```c++
 template <typename T>
 ldtk::Entity::getField<T>(const std::string& name) const -> const ldtk::Field<T>&;
@@ -141,9 +113,7 @@ if (!field.is_null()) {
 }
 ```
 
----
-
-##### getArrayField\<T\>
+### getArrayField\<T\>
 ```c++
 template <typename T>
 ldtk::Entity::getArrayField<T>(const std::string& name) const -> const ldtk::ArrayField<T>&;
