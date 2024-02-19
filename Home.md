@@ -14,4 +14,4 @@ Documentation index :
 - [[Layer]]
 - [[Entity]]
 - [[Enum]]
-- [[Data types]]
+- [[DataTypes]]
