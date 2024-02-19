@@ -4,10 +4,10 @@
 
 A Level represents a single tilemap in the World. It contains one or multiple Layers.
 
-* [Properties](#Properties)
+* [Fields](#Fields)
 * [Methods](#Methods)
 
-## Properties
+## Fields
 
 - [`world`](#world)
 - [`name`](#name)
@@ -16,47 +16,47 @@ A Level represents a single tilemap in the World. It contains one or multiple La
 - [`size`](#size)
 - [`position`](#position)
 - [`bg_color`](#bg_color)
-  
+
 ### world
 ```c++
-const ldtk::World* ldtk::Level::world;
+const ldtk::World* ldtk::Level::world
 ```
 Pointer to the World object that contains the Level.
 
 ### name
 ```c++
-const std::string ldtk::Level::name;
+const std::string ldtk::Level::name
 ```
 Name of the Level.
 
 ### iid
 ```c++
-const std::string ldtk::Level::iid;
+const std::string ldtk::Level::iid
 ```
 Unique instance ID of the Level.
 
 ### uid
 ```c++
-const int ldtk::Level::uid;
+const int ldtk::Level::uid
 ```
 Unique identifier of the Level.
 
 ### size
 ```c++
-const ldtk::IntPoint ldtk::Level::size;
+const ldtk::IntPoint ldtk::Level::size
 ```
 Size of the Level in pixels.
 
 
 ### position
 ```c++
-const ldtk::IntPoint ldtk::Level::position;
+const ldtk::IntPoint ldtk::Level::position
 ```
 Position in pixels of the Level in the World.
 
 ### bg_color
 ```c++
-const ldtk::Color ldtk::Level::bg_color;
+const ldtk::Color ldtk::Level::bg_color
 ```
 Background color of the Level.
 
@@ -71,44 +71,44 @@ Background color of the Level.
 
 ### getLayer
 ```c++
-ldtk::Level::getLayer(const std::string& layer_name) const -> const ldtk::Layer&;
+ldtk::Level::getLayer(const std::string& layer_name) const -> const ldtk::Layer&
 ```
 Returns the Layer matching the given name. If no Layer is found, an `invalid_argument` exception is thrown.
 
 ### allLayers
 ```c++
-ldtk::Level::allLayers() const -> const std::vector<ldtk::Layer>&;
+ldtk::Level::allLayers() const -> const std::vector<ldtk::Layer>&
 ```
 Returns the vector containing all Layers of the Level.
 
 ### hasBgImage
 ```c++
-ldtk::Level::hasBgImage() const -> bool;
+ldtk::Level::hasBgImage() const -> bool
 ```
 Returns true if the Level has a background image, returns false otherwise.
 
 ### getBgImage
 ```c++
-ldtk::Level::getBgImage() const -> const ldtk::BgImage&;
+ldtk::Level::getBgImage() const -> const ldtk::BgImage&
 ```
 Returns the background image data of the Level : image path, position, scale and crop.
 
 ### getNeighbours
 ```c++
-ldtk::Level::getNeighbours(const ldtk::Dir& direction) const -> const std::vector<const ldtk::Level*>&;
+ldtk::Level::getNeighbours(const ldtk::Dir& direction) const -> const std::vector<const ldtk::Level*>&
 ```
 Returns a vector of **pointers** to all the neighbour Levels placed at the given direction.
 
 ### getNeighbourDirection
 ```c++
-ldtk::Level::getNeighbourDirection(const ldtk::Level& level) const -> ldtk::Dir;
+ldtk::Level::getNeighbourDirection(const ldtk::Level& level) const -> ldtk::Dir
 ```
 Get the direction of a neighbour Level. If the given Level is not a neighbour, returns `ldtk::Dir::None`.
 
 ### getField\<T\>
 ```c++
 template <typename T>
-ldtk::Level::getField<T>(const std::string& name) const -> const ldtk::Field<T>&;
+ldtk::Level::getField<T>(const std::string& name) const -> const ldtk::Field<T>&
 ```
 Returns the field matching the given name and type. Returned field can be null.
 
@@ -117,7 +117,7 @@ Returns the field matching the given name and type. Returned field can be null.
 For example, if your entity has a field of type color named "hair_color", you can either do :
 
 ```c++
-const auto& field = my_entity.getField<ldtk::Color>("hair_color");
+const auto& field = my_entity.getField<ldtk::Color>("hair_color")
 if (!field.is_null()) {
     // do something with field.value()
 }
@@ -126,7 +126,7 @@ if (!field.is_null()) {
 or
 
 ```c++
-const auto& field = my_entity.getField<ldtk::FieldType::Color>("hair_color");
+const auto& field = my_entity.getField<ldtk::FieldType::Color>("hair_color")
 if (!field.is_null()) {
     // do something with field.value()
 }
@@ -135,7 +135,7 @@ if (!field.is_null()) {
 ### getArrayField\<T\>
 ```c++
 template <typename T>
-ldtk::Level::getArrayField<T>(const std::string& name) const -> const ldtk::ArrayField<T>&;
+ldtk::Level::getArrayField<T>(const std::string& name) const -> const ldtk::ArrayField<T>&
 ```
 Returns the array field matching the given name and type. `ldtk::ArrayField<T>` is actually a `std::vector<ldtk::Field<T>>`
 and can be iterated over like a normal vector. Fields can be null.
