@@ -29,8 +29,8 @@ Unique instance ID of the Entity.
 - [`hasSprite`](#hasSprite)
 - [`getTexturePath`](#getTexturePath)
 - [`getTextureRect`](#getTextureRect)
-- [`getField<T>`](#getFieldt)
-- [`getArrayField<T>`](#getArrayFieldt)
+- [`getField<T>`](#getFieldT)
+- [`getArrayField<T>`](#getArrayFieldT)
 
 ### getName
 ```c++

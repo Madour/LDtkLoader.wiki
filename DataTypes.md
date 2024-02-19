@@ -1,11 +1,23 @@
 ### In file `LDtkLoader/DataTypes.hpp`
 
 * Structs and classes:
-    * [`ldtk::Point<T>`](#struct-ldtkpointt)
-    * [`ldtk::Rect<T>`](#struct-ldtkrectt)
-    * [`ldtk::NineSliceBorders`](#struct-ldtkninesliceborders)
-    * [`ldtk::Color`](#struct-ldtkcolor)
-    * [`ldtk::IntGridValue`](#struct-ldtkintgridvalue)
+    - [`ldtk::Point<T>`](#struct-ldtkPointT)
+    - [`ldtk::Rect<T>`](#struct-ldtkRectT)
+    - [`ldtk::NineSliceBorders`](#struct-ldtkNineSliceBorders)
+    - [`ldtk::Color`](#struct-ldtkColor)
+    - [`ldtk::IntGridValue`](#struct-ldtkIntGridValue)
+    - [`ldtk::Vertex`](#struct-ldtkVertex)
+    - [`ldtk::EntityRef`](#struct-ldtkEntityRef)
+
+* Enums
+    - [`ldtk::WorldLayout`](#enum-class-ldtkWorldLayout)
+    - [`ldtk::LayerType`](#enum-class-ldtkLayerType)
+    - [`ldtk::LayerDir`](#enum-class-ldtkLayerDir)
+
+* Types
+    - [`ldtk::FileLoader`](#type-ldtkFileLoader)
+
+<p align=right><a href=#>&#x1F51D;</a></p>
 
 # struct ldtk::Point\<T>
 
@@ -32,6 +44,8 @@ X coordinate of the Point.
 T ldtk::Point<T>::y
 ```
 Y coordinate of the Point.
+
+<p align=right><a href=#>&#x1F51D;</a></p>
 
 # struct ldtk::Rect\<T>
 
@@ -73,6 +87,8 @@ T ldtk::Rect<T>::height
 ```
 Height of the Rectangle.
 
+<p align=right><a href=#>&#x1F51D;</a></p>
+
 # struct ldtk::NineSliceBorders
 
 Represents the dimensions of the 9-slice tile render.
@@ -102,6 +118,8 @@ int ldtk::NineSliceBorders::bottom
 ```c++
 int ldtk::NineSliceBorders::left
 ```
+
+<p align=right><a href=#>&#x1F51D;</a></p>
 
 # struct ldtk::Color
 
@@ -137,7 +155,11 @@ std::uint8_t ldtk::Color::a
 ```
 Alpha component of the Color (opacity).
 
+<p align=right><a href=#>&#x1F51D;</a></p>
+
 # struct ldtk::IntGridValue
+
+Represents the grid values that can be painted on an IntGrid layer.
 
 ## Fields
 
@@ -158,3 +180,125 @@ const std::string ldtk::IntGridValue::name
 ```c++
 const ldtk::Color ldtk::IntGridValue::color
 ```
+
+<p align=right><a href=#>&#x1F51D;</a></p>
+
+# struct ldtk::Vertex
+
+Represents a vertex composed of a position and a texture coordinate.
+
+The graphic representation of a Tile is composed of 4 vertices.
+
+## Fields
+
+### pos
+
+```c++
+const ldtk::FloatPoint ldtk::Vertex::pos
+```
+Coordinate of the vertex in pixels, relative to the Level.
+
+### tex
+
+```c++
+const ldtk::IntPoint ldtk::Vertex::tex
+```
+Texture coordinate of the vertex in pixels.
+
+<p align=right><a href=#>&#x1F51D;</a></p>
+
+# class ldtk::FilePath
+
+Represents a string that contains file path information.
+
+## Constructors
+
+```c++
+ldtk::FilePath::FilePath()
+```
+Default constructor. Constructs an empty FilePath.
+
+```c++
+ldtk::FilePath::FilePath(const std::string&)
+```
+Construct a FilePath from a valid provided string.
+
+## Methods
+
+### directory
+
+```c++
+auto ldtk::FilePath::directory() const -> std::string
+```
+Returns the path of the directory containing the file.
+
+### filename
+
+```c++
+auto ldtk::FilePath::filename() const -> std::string
+```
+Returns the filename (including the extension) of the FilePath.
+
+### extension
+
+```c++
+auto ldtk::FilePath::extension() const -> std::string
+```
+Returns only the extension of the file (e.g. png, json, txt ...)
+
+<p align=right><a href=#>&#x1F51D;</a></p>
+
+# struct ldtk::EntityRef
+
+Represents a reference to an Entity.
+
+## Methods
+
+### operator->
+
+```c++
+auto operator->() const -> const Entity*
+```
+Returns a **pointer** to the Entity referenced by the EntityRef.
+
+<p align=right><a href=#>&#x1F51D;</a></p>
+
+# enum class ldtk::WorldLayout
+
+Contains enum values representing all the possible types of World layout.
+
+0. `WorldLayout::Free`
+1. `WorldLayout::GridVania`
+2. `WorldLayout::LinearHorizontal`
+3. `WorldLayout::LinearVertical`
+
+<p align=right><a href=#>&#x1F51D;</a></p>
+
+# enum class ldtk::LayerType
+
+Contains enum values representing all the possible types of Layers.
+
+0. `LayerType::IntGrid`
+1. `LayerType::Entities`
+2. `LayerType::Tiles`
+3. `LayerType::AutoLayer`
+
+<p align=right><a href=#>&#x1F51D;</a></p>
+
+# enum class ldtk::Dir
+
+Contains enum values representing all the possible Directions of Level neighbours.
+
+It is used by `ldtk::Level::getNeighbours(const ldtk::Dir&)` and returned by `ldtk::getNeighbourDirection(const Level&)`
+
+0. `Dir::None`
+1. `Dir::North`
+2. `Dir::NorthEast`
+3. `Dir::East`
+4. `Dir::SouthEast`
+5. `Dir::South`
+6. `Dir::SouthWest`
+7. `Dir::West`
+8. `Dir::NorthWest`
+
+<p align=right><a href=#>&#x1F51D;</a></p>
