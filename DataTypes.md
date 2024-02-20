@@ -17,7 +17,6 @@
 * Types
     - [`ldtk::FileLoader`](#type-ldtkFileLoader)
 
-<p align=right><a href=#>&#x1F51D;</a></p>
 
 # struct ldtk::Point\<T>
 
@@ -228,21 +227,21 @@ Construct a FilePath from a valid provided string.
 ### directory
 
 ```c++
-auto ldtk::FilePath::directory() const -> std::string
+ldtk::FilePath::directory() const -> std::string
 ```
 Returns the path of the directory containing the file.
 
 ### filename
 
 ```c++
-auto ldtk::FilePath::filename() const -> std::string
+ldtk::FilePath::filename() const -> std::string
 ```
 Returns the filename (including the extension) of the FilePath.
 
 ### extension
 
 ```c++
-auto ldtk::FilePath::extension() const -> std::string
+ldtk::FilePath::extension() const -> std::string
 ```
 Returns only the extension of the file (e.g. png, json, txt ...)
 
@@ -257,9 +256,15 @@ Represents a reference to an Entity.
 ### operator->
 
 ```c++
-auto operator->() const -> const Entity*
+ldtk::EntityRef::operator->() const -> const Entity*
 ```
 Returns a **pointer** to the Entity referenced by the EntityRef.
+
+This operator allows to access the Entity reference like this:
+
+```c++
+entity_ref->getName(); // returns the name of the referenced Entity
+```
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
@@ -289,7 +294,7 @@ Contains enum values representing all the possible types of Layers.
 
 Contains enum values representing all the possible Directions of Level neighbours.
 
-It is used by `ldtk::Level::getNeighbours(const ldtk::Dir&)` and returned by `ldtk::getNeighbourDirection(const Level&)`
+It is used by `ldtk::Level::getNeighbours(const ldtk::Dir&)` and returned by `ldtk::getNeighbourDirection(const Level&)`.
 
 0. `Dir::None`
 1. `Dir::North`
@@ -300,5 +305,17 @@ It is used by `ldtk::Level::getNeighbours(const ldtk::Dir&)` and returned by `ld
 6. `Dir::SouthWest`
 7. `Dir::West`
 8. `Dir::NorthWest`
+
+<p align=right><a href=#>&#x1F51D;</a></p>
+
+## type ldtk::FileLoader
+
+```c++
+using ldtk::FileLoader = std::function<std::unique_ptr<std::streambuf>(const std::string&)>;
+```
+
+FileLoader is the type of a function that takes the path of a file as parameter and returns a unique pointer to a standard stream buffer for that file.
+
+This allows to load a Project from a custom source stream (e.g. from a virtual filesystem).
 
 <p align=right><a href=#>&#x1F51D;</a></p>
