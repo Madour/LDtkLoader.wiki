@@ -1,6 +1,6 @@
-# Class : `ldtk::Entity`
-
 ### In file `LDtkLoader/Entity.hpp`
+
+# Class : `ldtk::Entity`
 
 Contains data of a single Entity
 
@@ -17,6 +17,8 @@ In case you want to get the Icon of the Entity, you should use `hasIcon`, `getIc
 const std::string ldtk::Entity::iid
 ```
 Unique instance ID of the Entity.
+
+<p align=right><a href=#Fields>&#x1F51D;</a></p>
 
 ## Methods
 
@@ -38,11 +40,15 @@ ldtk::Entity::getName() const -> const std::string&
 ```
 Returns the name of the Entity.
 
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
 ### getSize
 ```c++
 ldtk::Entity::getSize() const -> const ldtk::IntPoint&
 ```
 Returns the size in pixels of the Entity.
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
 
 ### getPosition
 ```c++
@@ -50,11 +56,15 @@ ldtk::Entity::getPosition() const -> const ldtk::IntPoint&
 ```
 Returns the position in pixels of the Entity.
 
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
 ### getGridPosition
 ```c++
 ldtk::Entity::getGridPosition() const -> const ldtk::IntPoint&
 ```
 Returns the position in grid coordinates of the Entity.
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
 
 ### getColor
 ```c++
@@ -62,11 +72,15 @@ ldtk::Entity::getColor() const -> const ldtk::Color&
 ```
 Returns the color of the Entity.
 
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
 ### getPivot
 ```c++
 ldtk::Entity::getPivot() const -> const ldtk::FloatPoint&
 ```
 Returns the pivot of the Entity, a point from (0.f, 0.f) to (1.f, 1.f).
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
 
 ### hasSprite
 ```c++
@@ -74,17 +88,23 @@ ldtk::Entity::hasSprite() const -> bool
 ```
 Returns true if the Entity has a sprite associated to it, returns false otherwise.
 
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
 ### getTexturePath
 ```c++
 ldtk::Entity::getTexturePath() const -> const std::string&
 ```
 Returns the path to the texture of the sprite. Returns an empty string if the Entity has no sprite.
 
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
 ### getTextureRect
 ```c++
 ldtk::Entity::getTextureRect() const -> const ldtk::IntRect&
 ```
 Returns the texture rectangle of this Entity's sprite.
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
 
 ### getField\<T\>
 ```c++
@@ -113,6 +133,8 @@ if (!field.is_null()) {
 }
 ```
 
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
 ### getArrayField\<T\>
 ```c++
 template <typename T>
@@ -123,4 +145,4 @@ and can be iterated over like a normal vector. Fields can be null.
 
 `T` can be one of the following types: `int`, `float`, `bool`, `std::string`, `ldtk::Color` , `ldtk::Point`, `ldtk::Enum`, `ldtk::FilePath`.
 
----
+<p align=right><a href=#Methods>&#x1F51D;</a></p>

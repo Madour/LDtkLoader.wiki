@@ -1,24 +1,23 @@
 ### In file `LDtkLoader/DataTypes.hpp`
 
 * Structs and classes:
-    - [`ldtk::Point<T>`](#struct-ldtkPointT)
-    - [`ldtk::Rect<T>`](#struct-ldtkRectT)
-    - [`ldtk::NineSliceBorders`](#struct-ldtkNineSliceBorders)
-    - [`ldtk::Color`](#struct-ldtkColor)
-    - [`ldtk::IntGridValue`](#struct-ldtkIntGridValue)
-    - [`ldtk::Vertex`](#struct-ldtkVertex)
-    - [`ldtk::EntityRef`](#struct-ldtkEntityRef)
+    - [`ldtk::Point<T>`](#struct--ldtkPointT)
+    - [`ldtk::Rect<T>`](#struct--ldtkRectT)
+    - [`ldtk::NineSliceBorders`](#struct--ldtkNineSliceBorders)
+    - [`ldtk::Color`](#struct--ldtkColor)
+    - [`ldtk::IntGridValue`](#struct--ldtkIntGridValue)
+    - [`ldtk::Vertex`](#struct--ldtkVertex)
+    - [`ldtk::EntityRef`](#struct--ldtkEntityRef)
 
 * Enums
-    - [`ldtk::WorldLayout`](#enum-class-ldtkWorldLayout)
-    - [`ldtk::LayerType`](#enum-class-ldtkLayerType)
-    - [`ldtk::LayerDir`](#enum-class-ldtkLayerDir)
+    - [`ldtk::WorldLayout`](#enum-class--ldtkWorldLayout)
+    - [`ldtk::LayerType`](#enum-class--ldtkLayerType)
+    - [`ldtk::Dir`](#enum-class--ldtkDir)
 
 * Types
-    - [`ldtk::FileLoader`](#type-ldtkFileLoader)
+    - [`ldtk::FileLoader`](#type--ldtkFileLoader)
 
-
-# struct ldtk::Point\<T>
+# Struct : `ldtk::Point<T>`
 
 Represents a two dimentional coordinate. `T` can be one of the following types: float, int, unsigned int.
 
@@ -46,7 +45,7 @@ Y coordinate of the Point.
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# struct ldtk::Rect\<T>
+# Struct : `ldtk::Rect<T>`
 
 Represents an axis aligned rectangle. `T` can be one of the following types: float, int.
 
@@ -71,7 +70,6 @@ T ldtk::Rect<T>::y
 ```
 Y coordinate of the top left corner of the Rectangle.
 
-
 ### width
 
 ```c++
@@ -88,7 +86,7 @@ Height of the Rectangle.
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# struct ldtk::NineSliceBorders
+# Struct : `ldtk::NineSliceBorders`
 
 Represents the dimensions of the 9-slice tile render.
 
@@ -120,7 +118,7 @@ int ldtk::NineSliceBorders::left
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# struct ldtk::Color
+# Struct : `ldtk::Color`
 
 Represents a color value in the 32 bits RGBA format.
 
@@ -156,7 +154,7 @@ Alpha component of the Color (opacity).
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# struct ldtk::IntGridValue
+# Struct : `ldtk::IntGridValue`
 
 Represents the grid values that can be painted on an IntGrid layer.
 
@@ -182,7 +180,7 @@ const ldtk::Color ldtk::IntGridValue::color
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# struct ldtk::Vertex
+# Struct : `ldtk::Vertex`
 
 Represents a vertex composed of a position and a texture coordinate.
 
@@ -202,11 +200,11 @@ Coordinate of the vertex in pixels, relative to the Level.
 ```c++
 const ldtk::IntPoint ldtk::Vertex::tex
 ```
-Texture coordinate of the vertex in pixels.
+Texture coordinate of the vertex, in pixels.
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# class ldtk::FilePath
+# Class : `ldtk::FilePath`
 
 Represents a string that contains file path information.
 
@@ -243,11 +241,11 @@ Returns the filename (including the extension) of the FilePath.
 ```c++
 ldtk::FilePath::extension() const -> std::string
 ```
-Returns only the extension of the file (e.g. png, json, txt ...)
+Returns only the extension of the file (e.g. png, json, txt ...).
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# struct ldtk::EntityRef
+# Struct : `ldtk::EntityRef`
 
 Represents a reference to an Entity.
 
@@ -256,7 +254,7 @@ Represents a reference to an Entity.
 ### operator->
 
 ```c++
-ldtk::EntityRef::operator->() const -> const Entity*
+ldtk::EntityRef::operator->() const -> const ldtk::Entity*
 ```
 Returns a **pointer** to the Entity referenced by the EntityRef.
 
@@ -268,7 +266,7 @@ entity_ref->getName(); // returns the name of the referenced Entity
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# enum class ldtk::WorldLayout
+# Enum class : `ldtk::WorldLayout`
 
 Contains enum values representing all the possible types of World layout.
 
@@ -279,7 +277,7 @@ Contains enum values representing all the possible types of World layout.
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# enum class ldtk::LayerType
+# Enum class : `ldtk::LayerType`
 
 Contains enum values representing all the possible types of Layers.
 
@@ -290,7 +288,7 @@ Contains enum values representing all the possible types of Layers.
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-# enum class ldtk::Dir
+# Enum class : `ldtk::Dir`
 
 Contains enum values representing all the possible Directions of Level neighbours.
 
@@ -308,12 +306,11 @@ It is used by `ldtk::Level::getNeighbours(const ldtk::Dir&)` and returned by `ld
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
-## type ldtk::FileLoader
+# Type : `ldtk::FileLoader`
 
 ```c++
 using ldtk::FileLoader = std::function<std::unique_ptr<std::streambuf>(const std::string&)>;
 ```
-
 FileLoader is the type of a function that takes the path of a file as parameter and returns a unique pointer to a standard stream buffer for that file.
 
 This allows to load a Project from a custom source stream (e.g. from a virtual filesystem).
