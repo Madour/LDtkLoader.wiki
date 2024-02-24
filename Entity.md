@@ -2,11 +2,10 @@
 
 # Class : `ldtk::Entity`
 
-Contains data of a single Entity
+Represents an Entity instance.
 
 Note : To get the correct sprite data of the Entity as it is shown in the editor,
-you should use `hasTile` to check if the Entity has a sprite, and then `getTileset` and `getTextureRect` to get the data.
-In case you want to get the Icon of the Entity, you should use `hasIcon`, `getIconTileset` and `getIconTexturePos` to get the data.
+you should use `hasSprite` to check if the Entity has a sprite, and then `getTileset` and `getTextureRect` to get the texture data.
 
 ## Fields
 
@@ -126,20 +125,38 @@ Returns the texture rectangle of this Entity's sprite.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
+### hasNineSlice
+
+```c++
+ldtk::Entity::hasNineSlice() const -> bool
+```
+Returns true if the Entity's sprite has a 9-slices scaling, returns false otherwise.
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
+### getNineSliceBorders
+
+```c++
+ldtk::Entity::getNineSliceBorders() const -> const ldtk::NineSliceBorders&
+```
+Returns the Entity's 9-slices borders. See [[NineSliceBorders|DataTypes#struct--ldtkNineSliceBorders]].
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
 ### hasTag
 
 ```c++
-ldtk::Enum::hasTag(const std::string&) const -> bool
+ldtk::Entity::hasTag(const std::string&) const -> bool
 ```
-Returns true if the Enum has the given tag, returns false otherwise.
+Returns true if the Entity has the given tag, returns false otherwise.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
 ### getTags
 ```c++
-ldtk::Enum::getTags() const -> const std::vector<std::string>&
+ldtk::Entity::getTags() const -> const std::vector<std::string>&
 ```
-Returns a vector containing all tags of the Enum.
+Returns a vector containing all tags of the Entity.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
