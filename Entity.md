@@ -24,13 +24,19 @@ Unique instance ID of the Entity.
 
 - [`getName`](#getName)
 - [`getSize`](#getSize)
+- [`getColor`](#getColor)
 - [`getPosition`](#getPosition)
 - [`getGridPosition`](#getGridPosition)
-- [`getColor`](#getColor)
+- [`getWorldPosition`](#getWorldPosition)
 - [`getPivot`](#getPivot)
 - [`hasSprite`](#hasSprite)
 - [`getTexturePath`](#getTexturePath)
 - [`getTextureRect`](#getTextureRect)
+- [`hasNineSlice`](#hasNineSlice)
+- [`getNineSliceBorders`](#getNineSliceBorders)
+- [`hasTag`](#hasTag)
+- [`getTags`](#getTags)
+- [`allFields`](#allFields)
 - [`getField<T>`](#getFieldT)
 - [`getArrayField<T>`](#getArrayFieldT)
 
@@ -50,11 +56,25 @@ Returns the size in pixels of the Entity.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
+### getColor
+```c++
+ldtk::Entity::getColor() const -> const ldtk::Color&
+```
+Returns the color of the Entity.
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
 ### getPosition
 ```c++
 ldtk::Entity::getPosition() const -> const ldtk::IntPoint&
 ```
-Returns the position in pixels of the Entity.
+Returns the position in pixels of the Entity relative to the parent Layer.
+
+If the layer has an offset different than (0, 0), the layer's total offset should be added to get the position in pixels relative to the parent Level :
+
+```c++
+auto entity_level_pos = entity.getPosition() + entity.layer->getOffset();
+```
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
@@ -66,11 +86,11 @@ Returns the position in grid coordinates of the Entity.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
-### getColor
+### getGridPosition
 ```c++
-ldtk::Entity::getColor() const -> const ldtk::Color&
+ldtk::Entity::getGridPosition() const -> const ldtk::IntPoint&
 ```
-Returns the color of the Entity.
+Returns the computed position in pixels of the Entity relative to the World.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
@@ -103,6 +123,23 @@ Returns the path to the texture of the sprite. Returns an empty string if the En
 ldtk::Entity::getTextureRect() const -> const ldtk::IntRect&
 ```
 Returns the texture rectangle of this Entity's sprite.
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
+### hasTag
+
+```c++
+ldtk::Enum::hasTag(const std::string&) const -> bool
+```
+Returns true if the Enum has the given tag, returns false otherwise.
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
+### getTags
+```c++
+ldtk::Enum::getTags() const -> const std::vector<std::string>&
+```
+Returns a vector containing all tags of the Enum.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
