@@ -14,4 +14,5 @@ Documentation index :
     - [[BgImage]]
 - [[Layer]]
 - [[Entity]]
+- [[Fields]]
 - [[DataTypes]]
