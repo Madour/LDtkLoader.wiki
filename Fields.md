@@ -9,6 +9,14 @@
 * Types
     - [`ldtk::getFieldType<T>`](#type--ldtkGetFieldTypeT)
 
+### In file `LDtkLoader/Field.hpp`
+
+* Struct and classes
+    - [`ldtk::Field<T>`](#struct--ldtkFieldT)
+    - [`ldtk::ArrayField<T>`](#struct--ldtkFieldT)
+
+---
+
 # Enum class : `ldtk::FieldType`
 
 Contains enum values representing all the possible types of a Field.
@@ -65,8 +73,35 @@ template<FieldType T>
 using getFieldType = typename field_type_from_enum_<T>::type;
 ```
 
-
 Utility used to get the underlying type from a FieldType enum value.
 
 For example, to get the underlying type of a `ldtk::FieldType::ArrayColor` field, you can use `ldtk::getFieldType<ldtk::FieldType::ArrayColor>`.
 
+# Struct : `ldtk::Field<T>`
+
+## Methods
+
+### is_null
+
+```c++
+constexpr ldtk::Field::is_null() const -> bool
+```
+Returns true if the Field is optional and does not hold a value, returns false otherwise.
+
+### value
+
+```c++
+constexpr value() const -> const T&
+```
+Returns the value of the field.
+
+### value_or
+
+```c++
+constexpr value_or(T&& value) const -> const T&
+```
+If the Field holds a value, returns it; if the Field is null, returns the value provided as parameter.
+
+# Struct : `ldtk::ArrayField<T>`
+
+`ldtk::ArrayField<T>` inherits from `std::vector<ldtk::Field<T>>`, which means it is a vector that contains `ldtk::Field<T>` objects. Regular `std::vector` methods can be used.
