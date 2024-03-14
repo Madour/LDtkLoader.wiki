@@ -34,12 +34,12 @@ Default constructor.
 
 ### loadFromFile
 ```c++
-ldtk::World::loadFromFile(const std::string& filepath)
+ldtk::Project::loadFromFile(const std::string& filepath)
 ```
-Load a LDtk project from a given file path. After this method is executed, everything will be loaded in the World object. Throws an exception in case of failure.
+Load a LDtk project from a given file path. After this method is executed, everything will be loaded in the Project object. Throws an exception in case of failure.
 
 ```c++
-ldtk::World::loadFromFile(const std::string& filepath, const FileLoader& file_loader)
+ldtk::Project::loadFromFile(const std::string& filepath, const FileLoader& file_loader)
 ```
 This overload allows loading a LDtk project using a custom stream.
 This allows for example, to load a file from a virtual filesystem.
@@ -50,7 +50,8 @@ See [[FileLoader|DataTypes#type-ldtkFileLoader]].
 
 ### loadFromMemory
 ```c++
-ldtk::World::loadFromMemory(unsigned char* data, unsigned int size)
+ldtk::Project::loadFromMemory(const std::vector<std::uint8_t>& bytes);
+ldtk::Project::loadFromMemory(const unsigned char* data, size_t size)
 ```
 Load a LDtk project from a string in memory.
 
@@ -58,7 +59,7 @@ Load a LDtk project from a string in memory.
 
 ### getFilePath
 ```c++
-ldtk::World::getFilePath() const -> const ldtk::FilePath&
+ldtk::Project::getFilePath() const -> const ldtk::FilePath&
 ```
 Returns the path of the file from which the Project was loaded.
 
@@ -66,7 +67,7 @@ Returns the path of the file from which the Project was loaded.
 
 ### getDefaultPivot
 ```c++
-ldtk::World::getDefaultPivot() const -> const ldtk::FloatPoint&
+ldtk::Project::getDefaultPivot() const -> const ldtk::FloatPoint&
 ```
 Returns the default pivot, a point from (0.f, 0.f) to (1.f, 1.f).
 
@@ -74,32 +75,32 @@ Returns the default pivot, a point from (0.f, 0.f) to (1.f, 1.f).
 
 ### getDefaultCellSize
 ```c++
-ldtk::World::getDefaultCellSize() const -> int
+ldtk::Project::getDefaultCellSize() const -> int
 ```
-Returns the default size of a cell in the World grid. Cell dimension is `(size, size)`.
+Returns the default size of a cell in the Project's world grid. Cell dimension is `(size, size)`.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
 ### getBgColor
 ```c++
-ldtk::World::getBgColor() const -> const ldtk::Color&
+ldtk::Project::getBgColor() const -> const ldtk::Color&
 ```
-Returns the default background color of the World.
+Returns the default background color of the Project.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
 ### allTilesets
 ```c++
-ldtk::World::allTilesets() const -> const std::vector<ldtk::Tileset>&
+ldtk::Project::allTilesets() const -> const std::vector<ldtk::Tileset>&
 ```
-Returns a vector containing all the Tilesets of the World.
+Returns a vector containing all the Tilesets of the Project.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
 ### getTileset
 ```c++
-ldtk::World::getTileset(int id) const -> const ldtk::Tileset&
-ldtk::World::getTileset(const std::string& name) const -> const ldtk::Tileset&
+ldtk::Project::getTileset(int id) const -> const ldtk::Tileset&
+ldtk::Project::getTileset(const std::string& name) const -> const ldtk::Tileset&
 ```
 Returns the Tileset matching the given `id` or `name`. If no Tileset is found, an `invalid_argument` exception is thrown.
 
@@ -107,7 +108,7 @@ Returns the Tileset matching the given `id` or `name`. If no Tileset is found, a
 
 ### allWorlds
 ```c++
-ldtk::World::allWorlds() const -> const std::vector<ldtk::World>&
+ldtk::Project::allWorlds() const -> const std::vector<ldtk::Project>&
 ```
 Returns a vector containing all the Worlds of the Project.
 
@@ -115,12 +116,12 @@ Returns a vector containing all the Worlds of the Project.
 
 ### getWorld
 ```c++
-ldtk::World::getWorld() const -> const ldtk::World&
+ldtk::Project::getWorld() const -> const ldtk::Project&
 ```
 For Projects with only one world, returns the World. If the project has multiple worlds, an `invalid_argument` exception is thrown.
 
 ```c++
-ldtk::World::getWorld(const std::string& name) const -> const ldtk::World&
+ldtk::Project::getWorld(const std::string& name) const -> const ldtk::Project&
 ```
 For projects with multi-worlds enabled, returns the World matching the given `name`. If no World is found, an `invalid_argument` exception is thrown.
 
@@ -128,8 +129,8 @@ For projects with multi-worlds enabled, returns the World matching the given `na
 
 ### getEnum
 ```c++
-ldtk::World::getEnum(int id) const -> const ldtk::Enum&
-ldtk::World::getEnum(const std::string& name) const -> const ldtk::Enum&
+ldtk::Project::getEnum(int id) const -> const ldtk::Enum&
+ldtk::Project::getEnum(const std::string& name) const -> const ldtk::Enum&
 ```
 Returns the Enum matching the given `id` or `name`. If no Enum is found, an `invalid_argument` exception is thrown.
 
@@ -137,8 +138,8 @@ Returns the Enum matching the given `id` or `name`. If no Enum is found, an `inv
 
 ### getLayerDef
 ```c++
-ldtk::World::getLayerDef(int id) const -> const ldtk::LayerDef&
-ldtk::World::getLayerDef(const std::string& name) const -> const ldtk::LayerDef&
+ldtk::Project::getLayerDef(int id) const -> const ldtk::LayerDef&
+ldtk::Project::getLayerDef(const std::string& name) const -> const ldtk::LayerDef&
 ```
 Returns the LayerDef matching the given `id` or `name`. If no LayerDef is found, an `invalid_argument` exception is thrown.
 
@@ -146,8 +147,8 @@ Returns the LayerDef matching the given `id` or `name`. If no LayerDef is found,
 
 ### getEntityDef
 ```c++
-ldtk::World::getEntityDef(int id) const -> const ldtk::EntityDef&
-ldtk::World::getEntityDef(const std::string& name) const -> const ldtk::EntityDef&
+ldtk::Project::getEntityDef(int id) const -> const ldtk::EntityDef&
+ldtk::Project::getEntityDef(const std::string& name) const -> const ldtk::EntityDef&
 ```
 Returns the EntityDef matching the given `id` or `name`. If no EntityDef is found, an `invalid_argument` exception is thrown.
 
@@ -155,7 +156,7 @@ Returns the EntityDef matching the given `id` or `name`. If no EntityDef is foun
 
 ### allTocEntities
 ```c++
-ldtk::World::allTocEntities() const -> const std::vector<EntityRef>&
+ldtk::Project::allTocEntities() const -> const std::vector<EntityRef>&
 ```
 Returns a vector containing the EntityRefs that are located in the ToC.
 
@@ -163,7 +164,7 @@ Returns a vector containing the EntityRefs that are located in the ToC.
 
 ### allTocEntities
 ```c++
-ldtk::World::getTocEntitiesByName(const std::string& name) const -> const std::vector<EntityRef>&
+ldtk::Project::getTocEntitiesByName(const std::string& name) const -> const std::vector<EntityRef>&
 ```
 Returns a vector containing the EntityRefs with the given name, that are located in the ToC.
 
