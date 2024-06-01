@@ -77,11 +77,12 @@ Padding in pixels to the first row and column of tiles in the Tileset.
 
 - [`getTileTexturePos`](#getTileTexturePos)
 - [`getTileCustomData`](#getTileCustomData)
+- [`getTileEnumTags`](#getTileEnumTags)
 - [`hasTag`](#hasTag)
 - [`getTags`](#getTags)
-- [`hasTagsEnum`](#hasTagsEnum)
-- [`getTagsEnum`](#getTagsEnum)
-- [`getTilesWithTagEnum`](#getTilesWithTagEnum)
+- [`hasEnumTags`](#hasEnumTags)
+- [`getEnumTagsEnum`](#getEnumTagsEnum)
+- [`getTilesByEnumTag`](#getTilesByEnumTag)
 
 ### getTileTexturePos
 ```c++
@@ -96,6 +97,15 @@ Returns the texture coordinates of the tile ID.
 ldtk::Tileset::getTileCustomData(int tile_id) const -> const std::string&
 ```
 Returns the custom data of the tile ID.
+
+<p align=right><a href=#Methods>&#x1F51D;</a></p>
+
+### getTileEnumTags
+```c++
+ldtk::Tileset::getTileEnumTags(int tile_id) const -> const std::vector<std::reference_wrapper<const EnumValue>>&
+
+```
+Returns a vector containing the EnumTags associated with the tile ID.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
@@ -116,25 +126,25 @@ Returns a vector containing all tags of the Enum.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
-### hasTagsEnum
+### hasEnumTags
 ```c++
-ldtk::Tileset::hasTagsEnum() const -> bool
+ldtk::Tileset::hasEnumTags() const -> bool
 ```
 Returns true if the Tileset has enum tags associated to tiles, false otherwise.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
-### getTagsEnum
+### getEnumTagsEnum
 ```c++
-ldtk::Tileset::getTagsEnum() const -> const Enum&
+ldtk::Tileset::getEnumTagsEnum() const -> const Enum&
 ```
 Returns the Enum type used by this Tileset's tags.
 
 <p align=right><a href=#Methods>&#x1F51D;</a></p>
 
-### getTilesWithTagEnum
+### getTilesByEnumTag
 ```c++
-ldtk::Tileset::getTilesWithTagEnum(const ldtk::EnumValue& enumvalue) const -> const std::vector<int>&
+ldtk::Tileset::getTilesByEnumTag(const ldtk::EnumValue& enumvalue) const -> const std::vector<int>&
 ```
 Get a vector of all tiles ID tagged with a given EnumValue.
 
