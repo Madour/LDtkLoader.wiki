@@ -1,14 +1,14 @@
 ### In file `LDtkLoader/Level.hpp`
 
-# Struct : `ldtk::Level::BgImage`
+# Struct : `ldtk::BgImage`
 
-Contains information about the Level background image.
+Contains information about the [[Level|Level#class--ldtkLevel]] background image.
 
 ## Fields
 
 - [`path`](#path)
 - [`crop`](#crop)
-- [`path`](#path)
+- [`pos`](#pos)
 - [`scale`](#scale)
 
 ### path
@@ -39,4 +39,4 @@ ldtk::FloatPoint ldtk::Level::BgImage::scale
 ```
 The scale of the background image.
 
-<p align=right><a href=#>&#x1F51D;</a></p>
+<p align=right><a href=#struct--ldtkBgImage>&#x1F51D;</a></p>

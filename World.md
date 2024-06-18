@@ -9,15 +9,14 @@ A World represents one world in the LDtk project and can contain one or multiple
 
 ## Fields
 
-- [`iid`](#iid)
-
 ### iid
+
 ```c++
 const std::string ldtk::World::iid
 ```
 Unique instance ID of the World.
 
-<p align=right><a href=#Fields>&#x1F51D;</a></p>
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ## Methods
 
@@ -35,100 +34,136 @@ Unique instance ID of the World.
 - [`getEntityDef`](#getEntityDef)
 
 ### getName
+
 ```c++
 ldtk::World::getName() const -> const std::string&
 ```
 Returns the name of the World.
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### getDefaultPivot
+
 ```c++
 ldtk::World::getDefaultPivot() const -> const ldtk::FloatPoint&
 ```
 Returns the default pivot, a point from (0.f, 0.f) to (1.f, 1.f).
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### getDefaultCellSize
+
 ```c++
 ldtk::World::getDefaultCellSize() const -> int
 ```
-Returns the default size of a cell in the World grid. Cell dimension will be `size`x`size`.
+Returns the default size of a cell in the World grid. Cell dimension is be `size`x`size`.
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### getBgColor
+
 ```c++
 ldtk::World::getBgColor() const -> const ldtk::Color&
 ```
 Returns the default background color of the World.
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### getLayout
+
 ```c++
 ldtk::World::getLayout() const -> const ldtk::WorldLayout&
 ```
 Returns the layout of the world (Free, GridVania, LinearHorizontal or LinearVertical).
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+See [[WorldLayout|DataTypes#WorldLayout]] enum.
+
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### allTilesets
+
 ```c++
 ldtk::World::allTilesets() const -> const std::vector<ldtk::Tileset>&
 ```
-Returns a vector containing all the Tilesets of the World.
+Returns a vector containing all the [[Tileset|Tileset#class--ldtkTileset]]s of the World.
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### getTileset
+
 ```c++
 ldtk::World::getTileset(int id) const -> const ldtk::Tileset&
+```
+```c++
 ldtk::World::getTileset(const std::string& name) const -> const ldtk::Tileset&
 ```
-Returns the Tileset matching the given `id` or `name`. If no Tileset is found, an `invalid_argument` exception is thrown.
+Returns the [[Tileset|Tileset#class--ldtkTileset]] matching the given `id` or `name`.
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+If no [[Tileset|Tileset#class--ldtkTileset]] is found, an `invalid_argument` exception is thrown.
+
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### allLevels
+
 ```c++
 ldtk::World::allLevels() const -> const std::vector<ldtk::Level>&
 ```
-Returns a vector containing all the Levels of the World.
+Returns a vector containing all the [[Level|Level#class--ldtkLevel]]s of the World.
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### getLevel
+
 ```c++
 ldtk::World::getLevel(int id) const -> const ldtk::Level&
+```
+```c++
 ldtk::World::getLevel(const std::string& name) const -> const ldtk::Level&
 ```
-Returns the Level matching the given `ìd` or `name`. If no Level is found, an `invalid_argument` exception is thrown.
+Returns the [[Level|Level#class--ldtkLevel]] matching the given `ìd` or `name`.
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+If no [[Level|Level#class--ldtkLevel]] is found, an `invalid_argument` exception is thrown.
+
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### getEnum
+
 ```c++
 ldtk::World::getEnum(int id) const -> const ldtk::Enum&
+```
+```c++
 ldtk::World::getEnum(const std::string& name) const -> const ldtk::Enum&
 ```
-Returns the Enum matching the given `id` or `name`. If no Enum is found, an `invalid_argument` exception is thrown.
+Returns the [[Enum|Enum#struct--ldtkEnum]] matching the given `id` or `name`.
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+If no [[Enum|Enum#struct--ldtkEnum]] is found, an `invalid_argument` exception is thrown.
+
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### getLayerDef
+
 ```c++
 ldtk::World::getLayerDef(int id) const -> const ldtk::LayerDef&
+```
+```c++
 ldtk::World::getLayerDef(const std::string& name) const -> const ldtk::LayerDef&
 ```
-Returns the LayerDef matching the given `id` or `name`. If no LayerDef is found, an `invalid_argument` exception is thrown.
+Returns the LayerDef matching the given `id` or `name`.
 
-<p align=right><a href=#Methods>&#x1F51D;</a></p>
+If no LayerDef is found, an `invalid_argument` exception is thrown.
+
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
 ### getEntityDef
+
 ```c++
 ldtk::World::getEntityDef(int id) const -> const ldtk::EntityDef&
+```
+```c++
 ldtk::World::getEntityDef(const std::string& name) const -> const ldtk::EntityDef&
 ```
-Returns the EntityDef matching the given `id` or `name`. If no EntityDef is found, an `invalid_argument` exception is thrown.
+Returns the EntityDef matching the given `id` or `name`.
+
+If no EntityDef is found, an `invalid_argument` exception is thrown.
+
+<p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
