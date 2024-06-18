@@ -146,7 +146,7 @@ ldtk::Level::getNeighbourDirection(const ldtk::Level& level) const -> ldtk::Dir
 ```
 Get the direction of a neighbour Level. If the given Level is not a neighbour, returns `ldtk::Dir::None`.
 
-See [[Dir|DataTypes#Dir]].
+See [[Dir|DataTypes#enum--ldtkDir]].
 
 <p align=right><a href=#class--ldtkLevel>&#x1F51D;</a></p>
 
@@ -160,7 +160,7 @@ ldtk::Level::getField(const std::string& name) const -> const ldtk::getFieldType
 ```
 Returns the field matching the given name and type. Returned field can be null.
 
-`T` must be one of the values of the [[FieldType|DataTypes#FieldType]] enum.
+`T` must be one of the values of the [[FieldType|DataTypes#enum--ldtkFieldType]] enum.
 
 This overload allows to get either single value fields or array fields:
 

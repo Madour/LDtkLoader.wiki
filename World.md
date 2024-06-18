@@ -76,7 +76,7 @@ ldtk::World::getLayout() const -> const ldtk::WorldLayout&
 ```
 Returns the layout of the world (Free, GridVania, LinearHorizontal or LinearVertical).
 
-See [[WorldLayout|DataTypes#WorldLayout]] enum.
+See [[WorldLayout|DataTypes#enum--ldtkWorldLayout]] enum.
 
 <p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 

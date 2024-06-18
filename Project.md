@@ -52,7 +52,7 @@ This overload allows loading a LDtk project using a custom stream.
 
 This allows for example, to load a file from a virtual filesystem.
 
-See [[FileLoader|DataTypes#FileLoader]].
+See [[FileLoader|DataTypes#type--ldtkFileLoader]].
 
 <p align=right><a href=#class--ldtkProject>&#x1F51D;</a></p>
 

@@ -17,7 +17,7 @@ ldtk::FieldsContainer::getField(const std::string& name) const -> const ldtk::ge
 ```
 Returns the field matching the given name and type. Returned field can be null.
 
-`T` must be one of the values of the [[FieldType|DataTypes#FieldType]] enum.
+`T` must be one of the values of the [[FieldType|DataTypes#enum--ldtkFieldType]] enum.
 
 This overload allows to get either single value fields or array fields:
 
