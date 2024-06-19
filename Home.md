@@ -13,6 +13,7 @@ Documentation index :
 - [[Level]]
     - [[BgImage]]
 - [[Layer]]
+- [[Tile]]
 - [[Entity]]
 - [[Fields]]
 - [[DataTypes]]
