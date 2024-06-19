@@ -2,7 +2,7 @@
 
 # Class : `ldtk::Tileset`
 
-A Tileset contains information about a texture used to draw tiles.
+A [[Tile|Tile#class--ldtkTile]]set contains information about a texture used to draw tiles.
 
 * [Fields](#Fields)
 * [Methods](#Methods)
@@ -22,7 +22,7 @@ A Tileset contains information about a texture used to draw tiles.
 ```c++
 const std::string ldtk::Tileset::name
 ```
-Name of the Tileset.
+Name of the [[Tile|Tile#class--ldtkTile]]set.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -31,7 +31,7 @@ Name of the Tileset.
 ```c++
 const int ldtk::Tileset::uid
 ```
-Unique identifier of the Tileset.
+Unique identifier of the [[Tile|Tile#class--ldtkTile]]set.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -40,7 +40,7 @@ Unique identifier of the Tileset.
 ```c++
 const std::string ldtk::Tileset::path
 ```
-Relative path to the image file.
+Relative path to the [[Tile|Tile#class--ldtkTile]]set's texture image file.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -49,7 +49,7 @@ Relative path to the image file.
 ```c++
 const ldtk::IntPoint ldtk::Tileset::texture_size
 ```
-Size in pixels of the Texture.
+Size in pixels of the [[Tile|Tile#class--ldtkTile]]set's texture.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -58,7 +58,7 @@ Size in pixels of the Texture.
 ```c++
 const int ldtk::Tileset::tile_size
 ```
-Size in pixels of a tile in the Tileset. Tiles are always square shaped.
+Size in pixels of a tile in the [[Tile|Tile#class--ldtkTile]]set. [[Tile|Tile#class--ldtkTile]]s are always square shaped.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -67,7 +67,7 @@ Size in pixels of a tile in the Tileset. Tiles are always square shaped.
 ```c++
 const int ldtk::Tileset::spacing
 ```
-Spacing in pixels between tiles in the Tileset.
+Spacing in pixels between tiles in the [[Tile|Tile#class--ldtkTile]]set.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -76,7 +76,7 @@ Spacing in pixels between tiles in the Tileset.
 ```c++
 const int ldtk::Tileset::padding
 ```
-Padding in pixels to the first row and column of tiles in the Tileset.
+Padding in pixels to the first row and column of tiles in the [[Tile|Tile#class--ldtkTile]]set.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -96,7 +96,7 @@ Padding in pixels to the first row and column of tiles in the Tileset.
 ```c++
 ldtk::Tileset::getTileTexturePos(int tile_id) const -> ldtk::IntPoint
 ```
-Returns the texture coordinates of the tile ID.
+Returns the texture coordinates of the [[Tile|Tile#class--ldtkTile]] ID.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -105,7 +105,7 @@ Returns the texture coordinates of the tile ID.
 ```c++
 ldtk::Tileset::getTileCustomData(int tile_id) const -> const std::string&
 ```
-Returns the custom data of the tile ID.
+Returns the custom data associated with the [[Tile|Tile#class--ldtkTile]] ID.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -114,7 +114,7 @@ Returns the custom data of the tile ID.
 ```c++
 ldtk::Tileset::getTileEnumTags(int tile_id) const -> const std::vector<std::reference_wrapper<const EnumValue>>&
 ```
-Returns a vector containing the EnumTags associated with the tile ID.
+Returns a vector containing the EnumTags associated with the [[Tile|Tile#class--ldtkTile]] ID.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -123,7 +123,7 @@ Returns a vector containing the EnumTags associated with the tile ID.
 ```c++
 ldtk::Tileset::hasEnumTags() const -> bool
 ```
-Returns true if the Tileset has enum tags associated to tiles, false otherwise.
+Returns `true` if the [[Tile|Tile#class--ldtkTile]]set has enum tags associated to tiles, `false` otherwise.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -132,7 +132,7 @@ Returns true if the Tileset has enum tags associated to tiles, false otherwise.
 ```c++
 ldtk::Tileset::getEnumTagsEnum() const -> const Enum&
 ```
-Returns the [[Enum|Enum#struct--ldtkEnum]] type used by this Tileset's EnumTags.
+Returns the [[Enum|Enum#struct--ldtkEnum]] type used by this [[Tile|Tile#class--ldtkTile]]set's EnumTags.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -154,7 +154,7 @@ Throws an `invalid_argument` exception if the [[EnumValue|Enum#struct--ldtkEnumV
 ```c++
 ldtk::Tileset::hasTag(const std::string&) const -> bool
 ```
-Returns `true` if the Tileset contains the given tag, returns `false` otherwise.
+Returns `true` if the [[Tile|Tile#class--ldtkTile]]set contains the given tag, returns `false` otherwise.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
@@ -165,6 +165,6 @@ Returns `true` if the Tileset contains the given tag, returns `false` otherwise.
 ```c++
 ldtk::Tileset::allTags() const -> const std::vector<std::string>&
 ```
-Returns a vector containing all the tags in the Tileset.
+Returns a vector containing all the tags in the [[Tile|Tile#class--ldtkTile]]set.
 
 <p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>

@@ -37,6 +37,7 @@ Unique instance ID of the Entity.
 - [`getColor`](#getColor)
 - [`getPosition`](#getPosition)
 - [`getGridPosition`](#getGridPosition)
+- [`getWorldPosition`](#getWorldPosition)
 - [`getPivot`](#getPivot)
 - [`hasSprite`](#hasSprite)
 - [`getTexturePath`](#getTexturePath)
@@ -46,6 +47,7 @@ Unique instance ID of the Entity.
 - [`hasTag`](#hasTag)
 - [`allTags`](#allTags)
 - [`getField<T>`](#getFieldT)
+- [`getArrayField<T>`](#getArrayFieldT)
 
 ### getName
 
@@ -94,6 +96,15 @@ auto entity_level_pos = entity.getPosition() + entity.layer->getOffset();
 
 ```c++
 ldtk::Entity::getGridPosition() const -> const ldtk::IntPoint&
+```
+Returns the position in grid coordinates of the Entity.
+
+<p align=right><a href=#class--ldtkEntity>&#x1F51D;</a></p>
+
+### getWorldPosition
+
+```c++
+ldtk::Entity::getWorldPosition() const -> const ldtk::IntPoint&
 ```
 Returns the computed position in pixels of the Entity relative to the [[World|World#class--ldtkWorld]].
 
@@ -173,30 +184,98 @@ Returns a vector containing all tags of the Entity.
 
 ### getField\<T\>
 
+> Inherited from [[FieldsContainer|FieldsContainer#class--ldtkFieldsContainer]]
+
 ```c++
-template <typename T>
-ldtk::Entity::getField<T>(const std::string& name) const -> const ldtk::Field<T>&
+template <FieldType T>
+ldtk::Entity::getField(const std::string& name) const -> const ldtk::getFieldType<T>&
 ```
 Returns the field matching the given name and type. Returned field can be null.
 
-`T` can either be a `ldtk::FieldType` value, or one of the following types: `int`, `float`,
-`bool`, `std::string`, `ldtk::Color` , `ldtk::Point`, `ldtk::Enum`, `ldtk::FilePath`.
+`T` must be one of the values of the [[FieldType|DataTypes#enum--ldtkFieldType]] enum.
 
-For example, if your entity has a field of type color named "hair_color", you can either do :
+This overload allows to get either single value fields or array fields:
 
 ```c++
-const auto& field = my_entity.getField<ldtk::Color>("hair_color")
+// get a single value field
+const auto& field = entity.getField<ldtk::FieldType::Color>("hair_color");
+
 if (!field.is_null()) {
-    // do something with field.value()
+    // get the field value
+    const auto& hair_color = field.value();
 }
 ```
 
-or
+```c++
+// get an array field
+const auto& array_field = level.getField<ldtk::FieldType::ArrayPoint>("spawns");
+
+// iterate on the array field
+for (const auto& field : array_field) {
+    if (!field.is_null()) {
+        // get the field value
+        const auto& point = field.value();
+    }
+}
+```
+
+---
 
 ```c++
-const auto& field = my_entity.getField<ldtk::FieldType::Color>("hair_color")
+template <typename T>
+ldtk::Entity::getField(const std::string& name) const -> const ldtk::Field<T>&
+```
+Returns the field matching the given name and type. Returned field can be null.
+
+`T` must be one of the following types : `int`, `float`, `bool`, `std::string`, `ldtk::Color`,
+`ldtk::IntPoint`, `ldtk::Enum`, `ldtk::FilePath`.
+
+For example, if your Entity has a field of type [[Color|DataTypes#struct--ldtkColor]] named "color", you can write :
+
+```c++
+const Entity& object = ...; // get the Entity
+
+// get the field
+const auto& field = object.getField<ldtk::Color>("color");
+
 if (!field.is_null()) {
-    // do something with field.value()
+    // get the field value
+    const auto& color = field.value();
+}
+```
+
+<p align=right><a href=#class--ldtkEntity>&#x1F51D;</a></p>
+
+### getArrayField\<T\>
+
+> Inherited from [[FieldsContainer|FieldsContainer#class--ldtkFieldsContainer]]
+
+```c++
+template <typename T>
+ldtk::Entity::getArrayField(const std::string& name) const -> const ldtk::ArrayField<T>&
+```
+Returns the array field matching the given name and type.
+
+`ldtk::ArrayField<T>` is equivalent to `std::vector<ldtk::Field<T>>` and can be iterated over like
+a normal vector. [[Field|Fields#struct--ldtkFieldT]]s can be null.
+
+`T` must be one of the following types : `int`, `float`, `bool`, `std::string`, `ldtk::Color`,
+`ldtk::IntPoint`, `ldtk::Enum`, `ldtk::FilePath`.
+
+For example, if your Entity has a field of type Array[[Point|DataTypes#struct--ldtkPointT]] named "spawns", you can write :
+
+```c++
+const Entity& object = ...; // get the Entity
+
+// get the field
+const auto& array_field = object.getArrayField<ldtk::IntPoint>("spawns");
+
+// iterate on the array field
+for (const auto& field : array_field) {
+    if (!field.is_null()) {
+        // get the field value
+        const auto& point = field.value();
+    }
 }
 ```
 

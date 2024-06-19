@@ -263,7 +263,7 @@ const ldtk::Color ldtk::IntGridValue::color
 
 Represents a vertex composed of a position and a texture coordinate.
 
-The graphic representation of a Tile is composed of 4 vertices.
+The graphic representation of a [[Tile|Tile#class--ldtkTile]] is composed of 4 vertices.
 
 ## Fields
 

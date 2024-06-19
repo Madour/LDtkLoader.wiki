@@ -111,7 +111,7 @@ Returns the default background color of the Project.
 ```c++
 ldtk::Project::allTilesets() const -> const std::vector<ldtk::Tileset>&
 ```
-Returns a vector containing all the [[Tileset|Tileset#class--ldtkTileset]]s of the Project.
+Returns a vector containing all the [[Tile|Tile#class--ldtkTile]]sets of the Project.
 
 <p align=right><a href=#class--ldtkProject>&#x1F51D;</a></p>
 
@@ -123,9 +123,9 @@ ldtk::Project::getTileset(int id) const -> const ldtk::Tileset&
 ```c++
 ldtk::Project::getTileset(const std::string& name) const -> const ldtk::Tileset&
 ```
-Returns the [[Tileset|Tileset#class--ldtkTileset]] matching the given `id` or `name`.
+Returns the [[Tile|Tile#class--ldtkTile]]set matching the given `id` or `name`.
 
-If no [[Tileset|Tileset#class--ldtkTileset]] is found, an `invalid_argument` exception is thrown.
+If no [[Tile|Tile#class--ldtkTile]]set is found, an `invalid_argument` exception is thrown.
 
 <p align=right><a href=#class--ldtkProject>&#x1F51D;</a></p>
 

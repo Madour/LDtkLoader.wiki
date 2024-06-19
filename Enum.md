@@ -51,7 +51,7 @@ If no [EnumValue](#struct--ldtkEnumValue) is found, an `invalid_argument` except
 ```c++
 ldtk::Enum::hasIcons() const -> bool
 ```
-Returns true if the Enum has icons, returns false otherwise.
+Returns `true` if the Enum has icons, returns `false` otherwise.
 
 <p align=right><a href=#struct--ldtkEnum>&#x1F51D;</a></p>
 
@@ -60,7 +60,7 @@ Returns true if the Enum has icons, returns false otherwise.
 ```c++
 ldtk::Enum::getIconsTileset() const -> const ldtk::Tileset&
 ```
-Returns the [[Tileset|Tileset#class--ldtkTileset]] used by this Enum's icons.
+Returns the [[Tile|Tile#class--ldtkTile]]set used by this Enum's icons.
 
 <p align=right><a href=#struct--ldtkEnum>&#x1F51D;</a></p>
 
@@ -132,14 +132,14 @@ std::cout << enum_value.type.name;
 ```c++
 ldtk::EnumValue::hasIcon() const -> bool
 ```
-Returns true if the EnumValue has an icon, returns false otherwise.
+Returns `true` if the EnumValue has an icon, returns `false` otherwise.
 
 ### getIconTileset
 
 ```c++
 ldtk::EnumValue::getIconTileset() const -> const ldtk::Tileset&
 ```
-Returns the [[Tileset|Tileset#class--ldtkTileset]] of the icon.
+Returns the [[Tile|Tile#class--ldtkTile]]set of the icon.
 
 ### getIconTextureRect
 

@@ -17,6 +17,7 @@ It contains one or multiple [[Layer|Layer#class--ldtkLayer]]s.
 - [`size`](#size)
 - [`position`](#position)
 - [`bg_color`](#bg_color)
+- [`depth`](#depth)
 
 ### world
 
@@ -68,7 +69,7 @@ Size of the Level in pixels.
 ```c++
 const ldtk::IntPoint ldtk::Level::position
 ```
-Position in pixels of the Level in the [[World|World#class--ldtkWorld]].
+Position in pixels of the Level relatively to the [[World|World#class--ldtkWorld]].
 
 <p align=right><a href=#class--ldtkLevel>&#x1F51D;</a></p>
 
@@ -78,6 +79,15 @@ Position in pixels of the Level in the [[World|World#class--ldtkWorld]].
 const ldtk::Color ldtk::Level::bg_color
 ```
 Background color of the Level.
+
+<p align=right><a href=#class--ldtkLevel>&#x1F51D;</a></p>
+
+### depth
+
+```c++
+const int ldtk::Level::depth
+```
+Depth of the Level. 0 by default.
 
 <p align=right><a href=#class--ldtkLevel>&#x1F51D;</a></p>
 

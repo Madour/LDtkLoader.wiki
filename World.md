@@ -85,7 +85,7 @@ See [[WorldLayout|DataTypes#enum--ldtkWorldLayout]] enum.
 ```c++
 ldtk::World::allTilesets() const -> const std::vector<ldtk::Tileset>&
 ```
-Returns a vector containing all the [[Tileset|Tileset#class--ldtkTileset]]s of the World.
+Returns a vector containing all the [[Tile|Tile#class--ldtkTile]]sets of the World.
 
 <p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
@@ -97,9 +97,9 @@ ldtk::World::getTileset(int id) const -> const ldtk::Tileset&
 ```c++
 ldtk::World::getTileset(const std::string& name) const -> const ldtk::Tileset&
 ```
-Returns the [[Tileset|Tileset#class--ldtkTileset]] matching the given `id` or `name`.
+Returns the [[Tile|Tile#class--ldtkTile]]set matching the given `id` or `name`.
 
-If no [[Tileset|Tileset#class--ldtkTileset]] is found, an `invalid_argument` exception is thrown.
+If no [[Tile|Tile#class--ldtkTile]]set is found, an `invalid_argument` exception is thrown.
 
 <p align=right><a href=#class--ldtkWorld>&#x1F51D;</a></p>
 
