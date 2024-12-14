@@ -8,6 +8,7 @@
     - [`ldtk::Rect<T>`](#struct--ldtkRectT)
     - [`ldtk::Color`](#struct--ldtkColor)
     - [`ldtk::EntityRef`](#struct--ldtkEntityRef)
+    - [`ldtk::TileRect`](#struct--ldtkTileRect)
     - [`ldtk::NineSliceBorders`](#struct--ldtkNineSliceBorders)
     - [`ldtk::IntGridValue`](#struct--ldtkIntGridValue)
     - [`ldtk::Vertex`](#struct--ldtkVertex)
@@ -203,6 +204,33 @@ entity_ref->getName(); // returns the name of the referenced Entity
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 
+# Struct : `ldtk::TileRect`
+
+Represents a rectangle of one or multiple tiles. Used in TileField.
+
+* [Fields](#Fields)
+* [Methods](#Methods)
+
+## Fields
+
+### bounds
+
+```c++
+const IntRect ldtk::TileRect::bounds
+```
+<p align=right><a href=#>&#x1F51D;</a></p>
+
+## Methods
+
+### getTileset
+
+```c++
+ldtk::TileRect::getTileset() const -> const Tileset&
+```
+Returns the [[Tile|Tile#class--ldtkTile]]set to which the tile belongs.
+
+<p align=right><a href=#>&#x1F51D;</a></p>
+
 # Struct : `ldtk::NineSliceBorders`
 
 Represents the dimensions of the 9-slice tile render.
@@ -324,16 +352,18 @@ const auto& field_value = entity.getField<ldtk::FieldType::ArrayEntityRef>();
 5. `FieldType::Point`
 6. `FieldType::Enum`
 7. `FieldType::FilePath`
-8. `FieldType::EntityRef`
-9. `FieldType::ArrayInt`
-10. `FieldType::ArrayFloat`
-11. `FieldType::ArrayBool`
-12. `FieldType::ArrayString`
-13. `FieldType::ArrayColor`
-14. `FieldType::ArrayPoint`
-15. `FieldType::ArrayEnum`
-16. `FieldType::ArrayFilePath`
-17. `FieldType::ArrayEntityRef`
+8. `FieldType::Tile`
+9. `FieldType::EntityRef`
+10. `FieldType::ArrayInt`
+11. `FieldType::ArrayFloat`
+12. `FieldType::ArrayBool`
+13. `FieldType::ArrayString`
+14. `FieldType::ArrayColor`
+15. `FieldType::ArrayPoint`
+16. `FieldType::ArrayEnum`
+17. `FieldType::ArrayFilePath`
+18. `FieldType::ArrayTile`
+19. `FieldType::ArrayEntityRef`
 
 <p align=right><a href=#>&#x1F51D;</a></p>
 

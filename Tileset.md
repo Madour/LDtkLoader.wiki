@@ -82,6 +82,7 @@ Padding in pixels to the first row and column of tiles in the [[Tile|Tile#class-
 
 ## Methods
 
+- [`getTileIdAt`](#getTileIdAt)
 - [`getTileTexturePos`](#getTileTexturePos)
 - [`getTileCustomData`](#getTileCustomData)
 - [`getTileEnumTags`](#getTileEnumTags)
@@ -90,6 +91,15 @@ Padding in pixels to the first row and column of tiles in the [[Tile|Tile#class-
 - [`getTilesByEnumTag`](#getTilesByEnumTag)
 - [`hasTag`](#hasTag)
 - [`allTags`](#allTags)
+
+### getTileIdAt
+
+```c++
+ldtk::Tileset::getTileIdAt(int pos_x, int pos_y) const -> int
+```
+Returns the tile id at the given position in pixels.
+
+<p align=right><a href=#class--ldtkTileset>&#x1F51D;</a></p>
 
 ### getTileTexturePos
 

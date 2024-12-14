@@ -152,7 +152,7 @@ Returns `ldtk::Tile::None` if there is no tile at the position.
 ### getTilesByEnumTag
 
 ```c++
-ldtk::Layer::getTilesByEnumTag(const EnumValue&) const -> const std::vector<std::reference_wrapper<Tile>>&;
+ldtk::Layer::getTilesByEnumTag(const EnumValue&) const -> const std::vector<std::reference_wrapper<Tile>>&
 ```
 Returns a vector containing reference wrappers of [[Tile|Tile#class--ldtkTile]]s tagged with the given [[EnumValue|Enum#struct--ldtkEnumValue]].
 
