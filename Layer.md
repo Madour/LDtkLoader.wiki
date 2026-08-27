@@ -33,6 +33,8 @@ Unique instance ID of the Layer.
 - [`getCellSize`](#getCellSize)
 - [`getGridSize`](#getGridSize)
 - [`getOffset`](#getOffset)
+- [`getParallaxFactor`](#getParallaxFactor)
+- [`isParallaxScaling`](#isParallaxScaling)
 - [`getOpacity`](#getOpacity)
 - [`hasTileset`](#hasTileset)
 - [`getTileset`](#getTileset)
@@ -97,6 +99,24 @@ Returns the size of the grid in cells (the width and height of the level in cell
 ldtk::Layer::getOffset() const -> const ldtk::IntPoint&
 ```
 Returns Layer total offset in pixels.
+
+<p align=right><a href=#class--ldtkLayer>&#x1F51D;</a></p>
+
+### getParallaxFactor
+
+```c++
+ldtk::Layer::getParallaxFactor() const -> const ldtk::FloatPoint&
+```
+Returns parallax factor of the Layer, between -1 and 1. Affects the scrolling speed of the Layer.
+
+<p align=right><a href=#class--ldtkLayer>&#x1F51D;</a></p>
+
+### isParallaxScaling
+
+```c++
+ldtk::Layer::isParallaxScaling() const -> bool
+```
+Returns `true` if the Layer should be scaled up/down accordingly with the parallax factor.
 
 <p align=right><a href=#class--ldtkLayer>&#x1F51D;</a></p>
 
